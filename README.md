@@ -1,11 +1,15 @@
 # tfdiff
 
+[![CI](https://github.com/jinopl/tfdiff/actions/workflows/ci.yml/badge.svg)](https://github.com/jinopl/tfdiff/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/jinopl/tfdiff)](https://github.com/jinopl/tfdiff/releases/latest)
+
 `tfdiff` shows Terraform plan changes side by side: **CURRENT | TARGET**.
 
 ## Layout
 
 ```
 tfdiff/
+├── .github/workflows/  # ci.yml (tests on every push/PR), release.yml (publish on v* tags)
 ├── build.sh            # builds dist/tfdiff, the single file to ship
 ├── bin/tfdiff          # run from source (same as dist/tfdiff)
 ├── lib/
@@ -20,27 +24,28 @@ tfdiff/
 └── tests/              # unit tests, real plan fixtures, fixture generator
 ```
 
-## Install (single file)
+## Install
 
 `tfdiff` ships as one executable file: a Python zipapp, standard library only,
-no pip packages.
+no pip packages. You need Python >= 3.8 (`python3`) and `terraform` on PATH.
+
+Download the latest release:
 
 ```bash
-./build.sh                    # runs the tests, then writes dist/tfdiff and dist/tfdiff.sha256
-```
-
-Copy `dist/tfdiff` to the other machine and put it on PATH:
-
-```bash
-scp dist/tfdiff work-laptop:~/.local/bin/tfdiff
+curl -fsSL -o ~/.local/bin/tfdiff https://github.com/jinopl/tfdiff/releases/latest/download/tfdiff
 ```
 
 ```bash
 chmod +x ~/.local/bin/tfdiff && tfdiff version && tfdiff check
 ```
 
-Requirements on that machine: Python >= 3.8 (`python3`) and `terraform` on PATH.
-To check the copy, compare `sha256sum ~/.local/bin/tfdiff` with `dist/tfdiff.sha256`.
+To verify the download, compare `sha256sum ~/.local/bin/tfdiff` with the release's `tfdiff.sha256`.
+
+Or build it yourself (runs the tests, then writes `dist/tfdiff` and `dist/tfdiff.sha256`):
+
+```bash
+./build.sh
+```
 
 ## `tfdiff plan`
 
@@ -139,6 +144,28 @@ Verifies terraform is on PATH.
 ```bash
 python3 -m unittest discover -s tests
 ```
+
+## CI and releases
+
+- **CI** (`.github/workflows/ci.yml`) runs on every push to `main` and every pull request:
+  - unit tests on Python 3.8, 3.10, 3.12 and 3.13, plus a build and smoke test of `dist/tfdiff`;
+  - an end-to-end run: real `terraform` applies `examples/helloworld` stage 1, then
+    `tfdiff plan` shows stage 2, checking the summary line and that no secret leaks.
+- **Release** (`.github/workflows/release.yml`) runs when a `v*` tag is pushed. It reruns
+  CI, checks that the tag matches `__version__` in `lib/cli.py`, builds `dist/tfdiff`, and
+  publishes a GitHub Release with `tfdiff` and `tfdiff.sha256` attached.
+
+To release a new version:
+
+1. Bump `__version__` in `lib/cli.py`, for example to `0.3.0`, then commit and push.
+2. Tag that commit and push the tag:
+
+```bash
+git tag -a v0.3.0 -m "tfdiff v0.3.0" && git push origin v0.3.0
+```
+
+The release appears under Releases in a few minutes, and the
+`releases/latest/download/tfdiff` link above picks it up automatically.
 
 ## License
 

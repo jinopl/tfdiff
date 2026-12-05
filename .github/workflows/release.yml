@@ -1,0 +1,45 @@
+name: Release
+
+# Push a tag like v0.2.0 (matching __version__ in lib/cli.py) to publish
+# dist/tfdiff and its checksum as a GitHub Release.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
+  release:
+    needs: ci
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # create the release and upload assets
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check tag matches the code version
+        run: |
+          code="v$(python -c 'import sys; sys.path.insert(0, "lib"); import cli; print(cli.__version__)')"
+          if [ "$code" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::tag $GITHUB_REF_NAME does not match __version__ in lib/cli.py ($code)"
+            exit 1
+          fi
+
+      - name: Build
+        run: ./build.sh
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/tfdiff dist/tfdiff.sha256 \
+            --title "tfdiff $GITHUB_REF_NAME" \
+            --generate-notes \
+            --verify-tag

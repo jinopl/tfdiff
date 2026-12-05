@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call: # reused by the release workflow
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    name: Unit tests (Python ${{ matrix.python }})
+    runs-on: ubuntu-22.04 # still has Python 3.8, the oldest version tfdiff supports
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.8", "3.10", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
+      - name: Build single file
+        run: ./build.sh
+      - name: Smoke test the build
+        run: |
+          ./dist/tfdiff version
+          ./dist/tfdiff plan -f tests/fixtures/gcp_plan.json --no-color -w 120 | tail -1 \
+            | grep -qx "Plan: 0 to add, 5 to change, 1 to replace, 0 to destroy."
+
+  end-to-end:
+    name: End-to-end with terraform
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_wrapper: false # the wrapper rewrites output; tfdiff parses it
+      - name: Build
+        run: ./build.sh
+      - name: Plan examples/helloworld (stage 1 applied, stage 2 planned)
+        working-directory: examples/helloworld
+        run: |
+          terraform init -input=false
+          terraform apply -auto-approve -input=false
+          ../../dist/tfdiff plan --no-color -w 120 -- -var stage=2 | tee out.txt
+          grep -q "Plan: 2 to add, 4 to change, 1 to replace, 2 to destroy." out.txt
+          grep -q "# forces replacement" out.txt
+          if grep -q "hello-fake-token-123" out.txt; then
+            echo "::error::sensitive value leaked into tfdiff output"; exit 1
+          fi
