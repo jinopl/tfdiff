@@ -139,3 +139,7 @@ Verifies terraform is on PATH.
 ```bash
 python3 -m unittest discover -s tests
 ```
+
+## License
+
+MIT. See [LICENSE](LICENSE).
