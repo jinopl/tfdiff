@@ -1,0 +1,3956 @@
+{
+    "format_version": "1.2",
+    "terraform_version": "1.17.3",
+    "variables": {
+        "api_key": {
+            "value": "fake-api-key-1"
+        },
+        "stage": {
+            "value": "2"
+        }
+    },
+    "planned_values": {
+        "root_module": {
+            "resources": [
+                {
+                    "address": "databricks_cluster.etl",
+                    "mode": "managed",
+                    "type": "databricks_cluster",
+                    "name": "etl",
+                    "provider_name": "registry.terraform.io/databricks/databricks",
+                    "schema_version": 4,
+                    "values": {
+                        "apply_policy_default_values": null,
+                        "autoscale": [
+                            {
+                                "max_workers": 8,
+                                "min_workers": 2
+                            }
+                        ],
+                        "autotermination_minutes": 30,
+                        "aws_attributes": [],
+                        "azure_attributes": [],
+                        "clear_cloud_attributes_on_remove": false,
+                        "cluster_id": "fake-databricks-cluster-etl-cluster_id",
+                        "cluster_log_conf": [],
+                        "cluster_mount_info": [],
+                        "cluster_name": "etl",
+                        "custom_tags": {
+                            "cost": "etl-prod",
+                            "team": "data"
+                        },
+                        "data_security_mode": null,
+                        "default_tags": {},
+                        "dependency_mode": null,
+                        "docker_image": [],
+                        "driver_instance_pool_id": "fake-databricks-cluster-etl-driver_instance_pool_id",
+                        "driver_node_type_flexibility": [],
+                        "driver_node_type_id": "fake-databricks-cluster-etl-driver_node_type_id",
+                        "enable_elastic_disk": false,
+                        "enable_local_disk_encryption": false,
+                        "gcp_attributes": [
+                            {
+                                "availability": "PREEMPTIBLE_WITH_FALLBACK_GCP",
+                                "boot_disk_size": 0,
+                                "confidential_compute_type": "",
+                                "first_on_demand": 0,
+                                "google_service_account": "",
+                                "local_ssd_count": 1,
+                                "use_preemptible_executors": false,
+                                "zone_id": "europe-west1-b"
+                            }
+                        ],
+                        "id": "fake-databricks-cluster-etl-id",
+                        "idempotency_token": null,
+                        "init_scripts": [],
+                        "instance_pool_id": null,
+                        "is_pinned": null,
+                        "is_single_node": null,
+                        "kind": null,
+                        "library": [
+                            {
+                                "cran": [],
+                                "egg": "",
+                                "jar": "",
+                                "maven": [
+                                    {
+                                        "coordinates": "com.databricks:spark-xml_2.12:0.18.0",
+                                        "exclusions": [],
+                                        "repo": ""
+                                    }
+                                ],
+                                "pypi": [],
+                                "requirements": "",
+                                "whl": ""
+                            },
+                            {
+                                "cran": [],
+                                "egg": "",
+                                "jar": "",
+                                "maven": [],
+                                "pypi": [
+                                    {
+                                        "package": "requests==2.32.3",
+                                        "repo": ""
+                                    }
+                                ],
+                                "requirements": "",
+                                "whl": ""
+                            },
+                            {
+                                "cran": [],
+                                "egg": null,
+                                "jar": null,
+                                "maven": [],
+                                "pypi": [
+                                    {
+                                        "package": "pandas==2.2.2",
+                                        "repo": null
+                                    }
+                                ],
+                                "requirements": null,
+                                "whl": null
+                            }
+                        ],
+                        "no_wait": null,
+                        "node_type_id": "n2-highmem-4",
+                        "num_workers": 0,
+                        "policy_id": null,
+                        "provider_config": [],
+                        "remote_disk_throughput": null,
+                        "runtime_engine": null,
+                        "single_user_name": null,
+                        "spark_conf": {
+                            "spark.sql.shuffle.partitions": "400"
+                        },
+                        "spark_env_vars": null,
+                        "spark_version": "16.4.x-scala2.12",
+                        "ssh_public_keys": null,
+                        "state": "fake-databricks-cluster-etl-state",
+                        "timeouts": null,
+                        "total_initial_remote_disk_size": null,
+                        "url": "fake-databricks-cluster-etl-url",
+                        "use_ml_runtime": null,
+                        "worker_node_type_flexibility": [],
+                        "workload_type": []
+                    },
+                    "sensitive_values": {
+                        "autoscale": [
+                            {}
+                        ],
+                        "aws_attributes": [],
+                        "azure_attributes": [],
+                        "cluster_log_conf": [],
+                        "cluster_mount_info": [],
+                        "custom_tags": {},
+                        "default_tags": {},
+                        "docker_image": [],
+                        "driver_node_type_flexibility": [],
+                        "gcp_attributes": [
+                            {}
+                        ],
+                        "init_scripts": [],
+                        "library": [
+                            {
+                                "cran": [],
+                                "maven": [
+                                    {
+                                        "exclusions": []
+                                    }
+                                ],
+                                "pypi": []
+                            },
+                            {
+                                "cran": [],
+                                "maven": [],
+                                "pypi": [
+                                    {}
+                                ]
+                            },
+                            {
+                                "cran": [],
+                                "maven": [],
+                                "pypi": [
+                                    {}
+                                ]
+                            }
+                        ],
+                        "provider_config": [],
+                        "spark_conf": {},
+                        "worker_node_type_flexibility": [],
+                        "workload_type": []
+                    },
+                    "identity_schema_version": 0,
+                    "identity": {
+                        "id": null,
+                        "workspace_id": null
+                    }
+                },
+                {
+                    "address": "databricks_grants.bronze",
+                    "mode": "managed",
+                    "type": "databricks_grants",
+                    "name": "bronze",
+                    "provider_name": "registry.terraform.io/databricks/databricks",
+                    "schema_version": 0,
+                    "values": {
+                        "catalog": null,
+                        "credential": null,
+                        "external_location": null,
+                        "foreign_connection": null,
+                        "function": null,
+                        "grant": [
+                            {
+                                "principal": "analysts",
+                                "privileges": [
+                                    "SELECT",
+                                    "USE_SCHEMA"
+                                ]
+                            },
+                            {
+                                "principal": "data-engineers",
+                                "privileges": [
+                                    "CREATE_TABLE",
+                                    "MODIFY",
+                                    "SELECT",
+                                    "USE_SCHEMA"
+                                ]
+                            },
+                            {
+                                "principal": "ml-team",
+                                "privileges": [
+                                    "SELECT",
+                                    "USE_SCHEMA"
+                                ]
+                            }
+                        ],
+                        "mcp_service": null,
+                        "metastore": null,
+                        "model": null,
+                        "model_provider_service": null,
+                        "model_service": null,
+                        "pipeline": null,
+                        "recipient": null,
+                        "schema": "main_v2.bronze",
+                        "secret": null,
+                        "share": null,
+                        "storage_credential": null,
+                        "table": null,
+                        "volume": null
+                    },
+                    "sensitive_values": {
+                        "grant": [
+                            {
+                                "privileges": [
+                                    false,
+                                    false
+                                ]
+                            },
+                            {
+                                "privileges": [
+                                    false,
+                                    false,
+                                    false,
+                                    false
+                                ]
+                            },
+                            {
+                                "privileges": [
+                                    false,
+                                    false
+                                ]
+                            }
+                        ],
+                        "provider_config": []
+                    },
+                    "identity_schema_version": 0,
+                    "identity": {
+                        "id": null,
+                        "workspace_id": null
+                    }
+                },
+                {
+                    "address": "databricks_job.nightly",
+                    "mode": "managed",
+                    "type": "databricks_job",
+                    "name": "nightly",
+                    "provider_name": "registry.terraform.io/databricks/databricks",
+                    "schema_version": 2,
+                    "values": {
+                        "always_running": false,
+                        "budget_policy_id": null,
+                        "continuous": [],
+                        "control_run_state": false,
+                        "dbt_task": [],
+                        "deployment": [],
+                        "description": null,
+                        "duration_target": null,
+                        "edit_mode": null,
+                        "email_notifications": [
+                            {
+                                "no_alert_for_skipped_runs": false,
+                                "on_duration_warning_threshold_exceeded": [],
+                                "on_failure": [
+                                    "data-oncall@example.com",
+                                    "data-team@example.com"
+                                ],
+                                "on_maintenance_complete": [],
+                                "on_maintenance_start": [],
+                                "on_start": [],
+                                "on_streaming_backlog_exceeded": [],
+                                "on_success": []
+                            }
+                        ],
+                        "environment": [],
+                        "environment_variables": [],
+                        "existing_cluster_id": null,
+                        "format": "fake-databricks-job-nightly-format",
+                        "git_source": [],
+                        "health": [],
+                        "id": "fake-databricks-job-nightly-id",
+                        "job_cluster": [
+                            {
+                                "job_cluster_key": "shared",
+                                "new_cluster": [
+                                    {
+                                        "__apply_policy_default_values_allow_list": [],
+                                        "apply_policy_default_values": false,
+                                        "autoscale": [],
+                                        "aws_attributes": [],
+                                        "azure_attributes": [],
+                                        "cluster_id": "",
+                                        "cluster_log_conf": [],
+                                        "cluster_mount_info": [],
+                                        "cluster_name": "",
+                                        "custom_tags": {},
+                                        "data_security_mode": "",
+                                        "dependency_mode": "",
+                                        "docker_image": [],
+                                        "driver_instance_pool_id": "fake-databricks-job-nightly-driver_instance_pool_id",
+                                        "driver_node_type_flexibility": [],
+                                        "driver_node_type_id": "fake-databricks-job-nightly-driver_node_type_id",
+                                        "enable_elastic_disk": false,
+                                        "enable_local_disk_encryption": false,
+                                        "gcp_attributes": [],
+                                        "idempotency_token": "",
+                                        "init_scripts": [],
+                                        "instance_pool_id": "",
+                                        "is_single_node": false,
+                                        "kind": "",
+                                        "library": [],
+                                        "node_type_id": "n2-standard-4",
+                                        "num_workers": 4,
+                                        "policy_id": "",
+                                        "provider_config": [],
+                                        "remote_disk_throughput": 0,
+                                        "runtime_engine": "",
+                                        "single_user_name": "",
+                                        "spark_conf": {},
+                                        "spark_env_vars": {},
+                                        "spark_version": "15.4.x-scala2.12",
+                                        "ssh_public_keys": [],
+                                        "total_initial_remote_disk_size": 0,
+                                        "use_ml_runtime": false,
+                                        "worker_node_type_flexibility": [],
+                                        "workload_type": []
+                                    }
+                                ],
+                                "serverless_compute": [],
+                                "serverless_compute_id": ""
+                            }
+                        ],
+                        "library": [],
+                        "max_concurrent_runs": 1,
+                        "max_retries": null,
+                        "min_retry_interval_millis": null,
+                        "name": "nightly-pipeline",
+                        "new_cluster": [],
+                        "notebook_task": [],
+                        "notification_settings": [],
+                        "parameter": [],
+                        "parent_path": null,
+                        "performance_target": null,
+                        "pipeline_task": [],
+                        "provider_config": [],
+                        "python_wheel_task": [],
+                        "queue": [],
+                        "retry_on_timeout": null,
+                        "run_as": [],
+                        "run_job_task": [],
+                        "schedule": [
+                            {
+                                "pause_status": "UNPAUSED",
+                                "quartz_cron_expression": "0 0 3 * * ?",
+                                "sql_condition": [],
+                                "timezone_id": "Europe/Brussels"
+                            }
+                        ],
+                        "spark_jar_task": [],
+                        "spark_python_task": [],
+                        "spark_submit_task": [],
+                        "tags": null,
+                        "task": [
+                            {
+                                "ai_function_task": [],
+                                "ai_runtime_task": [],
+                                "alert_task": [],
+                                "clean_rooms_notebook_task": [],
+                                "compute": [],
+                                "condition_task": [],
+                                "dashboard_task": [],
+                                "dbt_cloud_task": [],
+                                "dbt_platform_task": [],
+                                "dbt_task": [],
+                                "depends_on": [],
+                                "description": "",
+                                "disable_auto_optimization": false,
+                                "disabled": false,
+                                "email_notifications": [],
+                                "environment_key": "",
+                                "environment_variables_key": "",
+                                "existing_cluster_id": "",
+                                "for_each_task": [],
+                                "gen_ai_compute_task": [],
+                                "health": [],
+                                "job_cluster_key": "shared",
+                                "library": [],
+                                "max_retries": 0,
+                                "min_retry_interval_millis": 0,
+                                "new_cluster": [],
+                                "notebook_task": [
+                                    {
+                                        "base_parameters": {
+                                            "source": "gs://raw-v2"
+                                        },
+                                        "notebook_path": "/Repos/data/pipeline/ingest",
+                                        "source": "",
+                                        "warehouse_id": ""
+                                    }
+                                ],
+                                "notification_settings": [],
+                                "pipeline_task": [],
+                                "power_bi_task": [],
+                                "python_operator_task": [],
+                                "python_wheel_task": [],
+                                "retry_on_timeout": false,
+                                "run_if": "",
+                                "run_job_task": [],
+                                "spark_jar_task": [],
+                                "spark_python_task": [],
+                                "spark_submit_task": [],
+                                "sql_task": [],
+                                "task_key": "ingest",
+                                "timeout_seconds": 0,
+                                "webhook_notifications": []
+                            },
+                            {
+                                "ai_function_task": [],
+                                "ai_runtime_task": [],
+                                "alert_task": [],
+                                "clean_rooms_notebook_task": [],
+                                "compute": [],
+                                "condition_task": [],
+                                "dashboard_task": [],
+                                "dbt_cloud_task": [],
+                                "dbt_platform_task": [],
+                                "dbt_task": [],
+                                "depends_on": [
+                                    {
+                                        "outcome": "",
+                                        "task_key": "ingest"
+                                    }
+                                ],
+                                "description": "",
+                                "disable_auto_optimization": false,
+                                "disabled": false,
+                                "email_notifications": [],
+                                "environment_key": "",
+                                "environment_variables_key": "",
+                                "existing_cluster_id": "",
+                                "for_each_task": [],
+                                "gen_ai_compute_task": [],
+                                "health": [],
+                                "job_cluster_key": "shared",
+                                "library": [],
+                                "max_retries": 0,
+                                "min_retry_interval_millis": 0,
+                                "new_cluster": [],
+                                "notebook_task": [
+                                    {
+                                        "base_parameters": {},
+                                        "notebook_path": "/Repos/data/pipeline/validate",
+                                        "source": "",
+                                        "warehouse_id": ""
+                                    }
+                                ],
+                                "notification_settings": [],
+                                "pipeline_task": [],
+                                "power_bi_task": [],
+                                "python_operator_task": [],
+                                "python_wheel_task": [],
+                                "retry_on_timeout": false,
+                                "run_if": "",
+                                "run_job_task": [],
+                                "spark_jar_task": [],
+                                "spark_python_task": [],
+                                "spark_submit_task": [],
+                                "sql_task": [],
+                                "task_key": "validate",
+                                "timeout_seconds": 0,
+                                "webhook_notifications": []
+                            },
+                            {
+                                "ai_function_task": [],
+                                "ai_runtime_task": [],
+                                "alert_task": [],
+                                "clean_rooms_notebook_task": [],
+                                "compute": [],
+                                "condition_task": [],
+                                "dashboard_task": [],
+                                "dbt_cloud_task": [],
+                                "dbt_platform_task": [],
+                                "dbt_task": [],
+                                "depends_on": [
+                                    {
+                                        "outcome": null,
+                                        "task_key": "validate"
+                                    }
+                                ],
+                                "description": null,
+                                "disable_auto_optimization": null,
+                                "disabled": null,
+                                "email_notifications": [],
+                                "environment_key": null,
+                                "environment_variables_key": null,
+                                "existing_cluster_id": null,
+                                "for_each_task": [],
+                                "gen_ai_compute_task": [],
+                                "health": [],
+                                "job_cluster_key": "shared",
+                                "library": [],
+                                "max_retries": null,
+                                "min_retry_interval_millis": null,
+                                "new_cluster": [],
+                                "notebook_task": [
+                                    {
+                                        "base_parameters": null,
+                                        "notebook_path": "/Repos/data/pipeline/transform",
+                                        "source": null,
+                                        "warehouse_id": null
+                                    }
+                                ],
+                                "notification_settings": [],
+                                "pipeline_task": [],
+                                "power_bi_task": [],
+                                "python_operator_task": [],
+                                "python_wheel_task": [],
+                                "retry_on_timeout": null,
+                                "run_if": null,
+                                "run_job_task": [],
+                                "spark_jar_task": [],
+                                "spark_python_task": [],
+                                "spark_submit_task": [],
+                                "sql_task": [],
+                                "task_key": "transform",
+                                "timeout_seconds": null,
+                                "webhook_notifications": []
+                            }
+                        ],
+                        "timeout_seconds": null,
+                        "timeouts": null,
+                        "trigger": [],
+                        "triggers": [],
+                        "url": "fake-databricks-job-nightly-url",
+                        "usage_policy_id": null,
+                        "webhook_notifications": []
+                    },
+                    "sensitive_values": {
+                        "continuous": [],
+                        "dbt_task": [],
+                        "deployment": [],
+                        "email_notifications": [
+                            {
+                                "on_duration_warning_threshold_exceeded": [],
+                                "on_failure": [
+                                    false,
+                                    false
+                                ],
+                                "on_maintenance_complete": [],
+                                "on_maintenance_start": [],
+                                "on_start": [],
+                                "on_streaming_backlog_exceeded": [],
+                                "on_success": []
+                            }
+                        ],
+                        "environment": [],
+                        "environment_variables": [],
+                        "git_source": [],
+                        "health": [],
+                        "job_cluster": [
+                            {
+                                "new_cluster": [
+                                    {
+                                        "__apply_policy_default_values_allow_list": [],
+                                        "autoscale": [],
+                                        "aws_attributes": [],
+                                        "azure_attributes": [],
+                                        "cluster_log_conf": [],
+                                        "cluster_mount_info": [],
+                                        "custom_tags": {},
+                                        "docker_image": [],
+                                        "driver_node_type_flexibility": [],
+                                        "gcp_attributes": [],
+                                        "init_scripts": [],
+                                        "library": [],
+                                        "provider_config": [],
+                                        "spark_conf": {},
+                                        "spark_env_vars": {},
+                                        "ssh_public_keys": [],
+                                        "worker_node_type_flexibility": [],
+                                        "workload_type": []
+                                    }
+                                ],
+                                "serverless_compute": []
+                            }
+                        ],
+                        "library": [],
+                        "new_cluster": [],
+                        "notebook_task": [],
+                        "notification_settings": [],
+                        "parameter": [],
+                        "pipeline_task": [],
+                        "provider_config": [],
+                        "python_wheel_task": [],
+                        "queue": [],
+                        "run_as": [],
+                        "run_job_task": [],
+                        "schedule": [
+                            {
+                                "sql_condition": []
+                            }
+                        ],
+                        "spark_jar_task": [],
+                        "spark_python_task": [],
+                        "spark_submit_task": [],
+                        "task": [
+                            {
+                                "ai_function_task": [],
+                                "ai_runtime_task": [],
+                                "alert_task": [],
+                                "clean_rooms_notebook_task": [],
+                                "compute": [],
+                                "condition_task": [],
+                                "dashboard_task": [],
+                                "dbt_cloud_task": [],
+                                "dbt_platform_task": [],
+                                "dbt_task": [],
+                                "depends_on": [],
+                                "email_notifications": [],
+                                "for_each_task": [],
+                                "gen_ai_compute_task": [],
+                                "health": [],
+                                "library": [],
+                                "new_cluster": [],
+                                "notebook_task": [
+                                    {
+                                        "base_parameters": {}
+                                    }
+                                ],
+                                "notification_settings": [],
+                                "pipeline_task": [],
+                                "power_bi_task": [],
+                                "python_operator_task": [],
+                                "python_wheel_task": [],
+                                "run_job_task": [],
+                                "spark_jar_task": [],
+                                "spark_python_task": [],
+                                "spark_submit_task": [],
+                                "sql_task": [],
+                                "webhook_notifications": []
+                            },
+                            {
+                                "ai_function_task": [],
+                                "ai_runtime_task": [],
+                                "alert_task": [],
+                                "clean_rooms_notebook_task": [],
+                                "compute": [],
+                                "condition_task": [],
+                                "dashboard_task": [],
+                                "dbt_cloud_task": [],
+                                "dbt_platform_task": [],
+                                "dbt_task": [],
+                                "depends_on": [
+                                    {}
+                                ],
+                                "email_notifications": [],
+                                "for_each_task": [],
+                                "gen_ai_compute_task": [],
+                                "health": [],
+                                "library": [],
+                                "new_cluster": [],
+                                "notebook_task": [
+                                    {
+                                        "base_parameters": {}
+                                    }
+                                ],
+                                "notification_settings": [],
+                                "pipeline_task": [],
+                                "power_bi_task": [],
+                                "python_operator_task": [],
+                                "python_wheel_task": [],
+                                "run_job_task": [],
+                                "spark_jar_task": [],
+                                "spark_python_task": [],
+                                "spark_submit_task": [],
+                                "sql_task": [],
+                                "webhook_notifications": []
+                            },
+                            {
+                                "ai_function_task": [],
+                                "ai_runtime_task": [],
+                                "alert_task": [],
+                                "clean_rooms_notebook_task": [],
+                                "compute": [],
+                                "condition_task": [],
+                                "dashboard_task": [],
+                                "dbt_cloud_task": [],
+                                "dbt_platform_task": [],
+                                "dbt_task": [],
+                                "depends_on": [
+                                    {}
+                                ],
+                                "email_notifications": [],
+                                "for_each_task": [],
+                                "gen_ai_compute_task": [],
+                                "health": [],
+                                "library": [],
+                                "new_cluster": [],
+                                "notebook_task": [
+                                    {}
+                                ],
+                                "notification_settings": [],
+                                "pipeline_task": [],
+                                "power_bi_task": [],
+                                "python_operator_task": [],
+                                "python_wheel_task": [],
+                                "run_job_task": [],
+                                "spark_jar_task": [],
+                                "spark_python_task": [],
+                                "spark_submit_task": [],
+                                "sql_task": [],
+                                "webhook_notifications": []
+                            }
+                        ],
+                        "trigger": [],
+                        "triggers": [],
+                        "webhook_notifications": []
+                    },
+                    "identity_schema_version": 0,
+                    "identity": {
+                        "id": null,
+                        "workspace_id": null
+                    }
+                },
+                {
+                    "address": "databricks_permissions.etl_cluster",
+                    "mode": "managed",
+                    "type": "databricks_permissions",
+                    "name": "etl_cluster",
+                    "provider_name": "registry.terraform.io/databricks/databricks",
+                    "schema_version": 0,
+                    "values": {
+                        "access_control": [
+                            {
+                                "group_name": "",
+                                "permission_level": "CAN_RESTART",
+                                "service_principal_name": "11111111-2222-3333-4444-555555555555",
+                                "user_name": ""
+                            },
+                            {
+                                "group_name": "analysts",
+                                "permission_level": "CAN_ATTACH_TO",
+                                "service_principal_name": null,
+                                "user_name": null
+                            },
+                            {
+                                "group_name": "data-engineers",
+                                "permission_level": "CAN_MANAGE",
+                                "service_principal_name": "",
+                                "user_name": ""
+                            }
+                        ],
+                        "alert_v2_id": null,
+                        "app_name": null,
+                        "authorization": null,
+                        "cluster_id": "fake-databricks-cluster-etl-id",
+                        "cluster_policy_id": null,
+                        "dashboard_id": null,
+                        "database_instance_name": null,
+                        "database_project_name": null,
+                        "directory_id": null,
+                        "directory_path": null,
+                        "experiment_id": null,
+                        "id": "fake-databricks-permissions-etl_cluster-id",
+                        "instance_pool_id": null,
+                        "job_id": null,
+                        "knowledge_assistant_id": null,
+                        "notebook_id": null,
+                        "notebook_path": null,
+                        "object_type": "fake-databricks-permissions-etl_cluster-object_type",
+                        "pipeline_id": null,
+                        "provider_config": [],
+                        "registered_model_id": null,
+                        "repo_id": null,
+                        "repo_path": null,
+                        "serving_endpoint_id": null,
+                        "sql_alert_id": null,
+                        "sql_dashboard_id": null,
+                        "sql_endpoint_id": null,
+                        "sql_query_id": null,
+                        "supervisor_agent_id": null,
+                        "vector_search_endpoint_id": null,
+                        "workspace_file_id": null,
+                        "workspace_file_path": null
+                    },
+                    "sensitive_values": {
+                        "access_control": [
+                            {},
+                            {},
+                            {}
+                        ],
+                        "provider_config": []
+                    },
+                    "identity_schema_version": 0,
+                    "identity": {
+                        "id": null,
+                        "workspace_id": null
+                    }
+                },
+                {
+                    "address": "databricks_schema.bronze",
+                    "mode": "managed",
+                    "type": "databricks_schema",
+                    "name": "bronze",
+                    "provider_name": "registry.terraform.io/databricks/databricks",
+                    "schema_version": 0,
+                    "values": {
+                        "catalog_name": "main_v2",
+                        "comment": "raw ingested data",
+                        "force_destroy": false,
+                        "name": "bronze",
+                        "properties": {
+                            "owner_team": "data"
+                        },
+                        "storage_root": null
+                    },
+                    "sensitive_values": {
+                        "properties": {},
+                        "provider_config": []
+                    },
+                    "identity_schema_version": 0,
+                    "identity": {
+                        "id": null,
+                        "workspace_id": null
+                    }
+                },
+                {
+                    "address": "databricks_secret.api_key",
+                    "mode": "managed",
+                    "type": "databricks_secret",
+                    "name": "api_key",
+                    "provider_name": "registry.terraform.io/databricks/databricks",
+                    "schema_version": 0,
+                    "values": {
+                        "config_reference": "fake-databricks-secret-api_key-config_reference",
+                        "id": "fake-databricks-secret-api_key-id",
+                        "key": "api-key",
+                        "last_updated_timestamp": 0,
+                        "provider_config": [],
+                        "scope": "app",
+                        "string_value": "fake-api-key-1-rotated",
+                        "string_value_wo": null,
+                        "string_value_wo_version": null
+                    },
+                    "sensitive_values": {
+                        "provider_config": [],
+                        "string_value": true,
+                        "string_value_wo": true
+                    },
+                    "identity_schema_version": 0,
+                    "identity": {
+                        "id": null,
+                        "workspace_id": null
+                    }
+                },
+                {
+                    "address": "databricks_secret_scope.app",
+                    "mode": "managed",
+                    "type": "databricks_secret_scope",
+                    "name": "app",
+                    "provider_name": "registry.terraform.io/databricks/databricks",
+                    "schema_version": 2,
+                    "values": {
+                        "backend_type": "fake-databricks-secret-scope-app-backend_type",
+                        "id": "fake-databricks-secret-scope-app-id",
+                        "initial_manage_principal": null,
+                        "keyvault_metadata": [],
+                        "name": "app",
+                        "provider_config": []
+                    },
+                    "sensitive_values": {
+                        "keyvault_metadata": [],
+                        "provider_config": []
+                    }
+                },
+                {
+                    "address": "databricks_sql_endpoint.bi",
+                    "mode": "managed",
+                    "type": "databricks_sql_endpoint",
+                    "name": "bi",
+                    "provider_name": "registry.terraform.io/databricks/databricks",
+                    "schema_version": 0,
+                    "values": {
+                        "auto_stop_mins": 20,
+                        "channel": [],
+                        "cluster_size": "Medium",
+                        "creator_name": "fake-databricks-sql-endpoint-bi-creator_name",
+                        "customer_version_label": "fake-databricks-sql-endpoint-bi-customer_version_label",
+                        "data_source_id": "fake-databricks-sql-endpoint-bi-data_source_id",
+                        "enable_photon": true,
+                        "enable_serverless_compute": false,
+                        "health": [],
+                        "id": "fake-databricks-sql-endpoint-bi-id",
+                        "instance_profile_arn": null,
+                        "jdbc_url": "fake-databricks-sql-endpoint-bi-jdbc_url",
+                        "max_dbu": 0,
+                        "max_num_clusters": 3,
+                        "min_num_clusters": null,
+                        "name": "bi-warehouse",
+                        "no_wait": null,
+                        "num_active_sessions": 0,
+                        "num_clusters": 0,
+                        "odbc_params": [],
+                        "provider_config": [],
+                        "spot_instance_policy": "COST_OPTIMIZED",
+                        "state": "fake-databricks-sql-endpoint-bi-state",
+                        "statement_timeout": 0,
+                        "tags": [
+                            {
+                                "custom_tags": [
+                                    {
+                                        "key": "team",
+                                        "value": "analytics"
+                                    },
+                                    {
+                                        "key": "env",
+                                        "value": "prod"
+                                    }
+                                ]
+                            }
+                        ],
+                        "timeouts": null,
+                        "warehouse_type": null
+                    },
+                    "sensitive_values": {
+                        "channel": [],
+                        "health": [],
+                        "odbc_params": [],
+                        "provider_config": [],
+                        "tags": [
+                            {
+                                "custom_tags": [
+                                    {},
+                                    {}
+                                ]
+                            }
+                        ]
+                    },
+                    "identity_schema_version": 0,
+                    "identity": {
+                        "id": null,
+                        "workspace_id": null
+                    }
+                }
+            ]
+        }
+    },
+    "resource_changes": [
+        {
+            "address": "databricks_cluster.etl",
+            "mode": "managed",
+            "type": "databricks_cluster",
+            "name": "etl",
+            "provider_name": "registry.terraform.io/databricks/databricks",
+            "change": {
+                "actions": [
+                    "update"
+                ],
+                "before": {
+                    "apply_policy_default_values": null,
+                    "autoscale": [
+                        {
+                            "max_workers": 4,
+                            "min_workers": 2
+                        }
+                    ],
+                    "autotermination_minutes": 60,
+                    "aws_attributes": [],
+                    "azure_attributes": [],
+                    "clear_cloud_attributes_on_remove": false,
+                    "cluster_id": "fake-databricks-cluster-etl-cluster_id",
+                    "cluster_log_conf": [],
+                    "cluster_mount_info": [],
+                    "cluster_name": "etl",
+                    "custom_tags": {
+                        "cost": "etl",
+                        "team": "data"
+                    },
+                    "data_security_mode": null,
+                    "default_tags": {},
+                    "dependency_mode": null,
+                    "docker_image": [],
+                    "driver_instance_pool_id": "fake-databricks-cluster-etl-driver_instance_pool_id",
+                    "driver_node_type_flexibility": [],
+                    "driver_node_type_id": "fake-databricks-cluster-etl-driver_node_type_id",
+                    "enable_elastic_disk": false,
+                    "enable_local_disk_encryption": false,
+                    "gcp_attributes": [
+                        {
+                            "availability": "PREEMPTIBLE_WITH_FALLBACK_GCP",
+                            "boot_disk_size": null,
+                            "confidential_compute_type": null,
+                            "first_on_demand": null,
+                            "google_service_account": null,
+                            "local_ssd_count": 1,
+                            "use_preemptible_executors": null,
+                            "zone_id": "europe-west1-b"
+                        }
+                    ],
+                    "id": "fake-databricks-cluster-etl-id",
+                    "idempotency_token": null,
+                    "init_scripts": [],
+                    "instance_pool_id": null,
+                    "is_pinned": null,
+                    "is_single_node": null,
+                    "kind": null,
+                    "library": [
+                        {
+                            "cran": [],
+                            "egg": "",
+                            "jar": "",
+                            "maven": [],
+                            "pypi": [
+                                {
+                                    "package": "pandas==2.2.2",
+                                    "repo": ""
+                                }
+                            ],
+                            "requirements": "",
+                            "whl": ""
+                        },
+                        {
+                            "cran": [],
+                            "egg": "",
+                            "jar": "",
+                            "maven": [],
+                            "pypi": [
+                                {
+                                    "package": "requests==2.31.0",
+                                    "repo": ""
+                                }
+                            ],
+                            "requirements": "",
+                            "whl": ""
+                        }
+                    ],
+                    "no_wait": null,
+                    "node_type_id": "n2-highmem-4",
+                    "num_workers": 0,
+                    "policy_id": null,
+                    "provider_config": [],
+                    "remote_disk_throughput": null,
+                    "runtime_engine": null,
+                    "single_user_name": null,
+                    "spark_conf": {
+                        "spark.sql.shuffle.partitions": "200"
+                    },
+                    "spark_env_vars": null,
+                    "spark_version": "15.4.x-scala2.12",
+                    "ssh_public_keys": null,
+                    "state": "fake-databricks-cluster-etl-state",
+                    "timeouts": null,
+                    "total_initial_remote_disk_size": null,
+                    "url": "fake-databricks-cluster-etl-url",
+                    "use_ml_runtime": null,
+                    "worker_node_type_flexibility": [],
+                    "workload_type": []
+                },
+                "after": {
+                    "apply_policy_default_values": null,
+                    "autoscale": [
+                        {
+                            "max_workers": 8,
+                            "min_workers": 2
+                        }
+                    ],
+                    "autotermination_minutes": 30,
+                    "aws_attributes": [],
+                    "azure_attributes": [],
+                    "clear_cloud_attributes_on_remove": false,
+                    "cluster_id": "fake-databricks-cluster-etl-cluster_id",
+                    "cluster_log_conf": [],
+                    "cluster_mount_info": [],
+                    "cluster_name": "etl",
+                    "custom_tags": {
+                        "cost": "etl-prod",
+                        "team": "data"
+                    },
+                    "data_security_mode": null,
+                    "default_tags": {},
+                    "dependency_mode": null,
+                    "docker_image": [],
+                    "driver_instance_pool_id": "fake-databricks-cluster-etl-driver_instance_pool_id",
+                    "driver_node_type_flexibility": [],
+                    "driver_node_type_id": "fake-databricks-cluster-etl-driver_node_type_id",
+                    "enable_elastic_disk": false,
+                    "enable_local_disk_encryption": false,
+                    "gcp_attributes": [
+                        {
+                            "availability": "PREEMPTIBLE_WITH_FALLBACK_GCP",
+                            "boot_disk_size": 0,
+                            "confidential_compute_type": "",
+                            "first_on_demand": 0,
+                            "google_service_account": "",
+                            "local_ssd_count": 1,
+                            "use_preemptible_executors": false,
+                            "zone_id": "europe-west1-b"
+                        }
+                    ],
+                    "id": "fake-databricks-cluster-etl-id",
+                    "idempotency_token": null,
+                    "init_scripts": [],
+                    "instance_pool_id": null,
+                    "is_pinned": null,
+                    "is_single_node": null,
+                    "kind": null,
+                    "library": [
+                        {
+                            "cran": [],
+                            "egg": "",
+                            "jar": "",
+                            "maven": [
+                                {
+                                    "coordinates": "com.databricks:spark-xml_2.12:0.18.0",
+                                    "exclusions": [],
+                                    "repo": ""
+                                }
+                            ],
+                            "pypi": [],
+                            "requirements": "",
+                            "whl": ""
+                        },
+                        {
+                            "cran": [],
+                            "egg": "",
+                            "jar": "",
+                            "maven": [],
+                            "pypi": [
+                                {
+                                    "package": "requests==2.32.3",
+                                    "repo": ""
+                                }
+                            ],
+                            "requirements": "",
+                            "whl": ""
+                        },
+                        {
+                            "cran": [],
+                            "egg": null,
+                            "jar": null,
+                            "maven": [],
+                            "pypi": [
+                                {
+                                    "package": "pandas==2.2.2",
+                                    "repo": null
+                                }
+                            ],
+                            "requirements": null,
+                            "whl": null
+                        }
+                    ],
+                    "no_wait": null,
+                    "node_type_id": "n2-highmem-4",
+                    "num_workers": 0,
+                    "policy_id": null,
+                    "provider_config": [],
+                    "remote_disk_throughput": null,
+                    "runtime_engine": null,
+                    "single_user_name": null,
+                    "spark_conf": {
+                        "spark.sql.shuffle.partitions": "400"
+                    },
+                    "spark_env_vars": null,
+                    "spark_version": "16.4.x-scala2.12",
+                    "ssh_public_keys": null,
+                    "state": "fake-databricks-cluster-etl-state",
+                    "timeouts": null,
+                    "total_initial_remote_disk_size": null,
+                    "url": "fake-databricks-cluster-etl-url",
+                    "use_ml_runtime": null,
+                    "worker_node_type_flexibility": [],
+                    "workload_type": []
+                },
+                "after_unknown": {},
+                "before_sensitive": {
+                    "autoscale": [
+                        {}
+                    ],
+                    "aws_attributes": [],
+                    "azure_attributes": [],
+                    "cluster_log_conf": [],
+                    "cluster_mount_info": [],
+                    "custom_tags": {},
+                    "default_tags": {},
+                    "docker_image": [],
+                    "driver_node_type_flexibility": [],
+                    "gcp_attributes": [
+                        {}
+                    ],
+                    "init_scripts": [],
+                    "library": [
+                        {
+                            "cran": [],
+                            "maven": [],
+                            "pypi": [
+                                {}
+                            ]
+                        },
+                        {
+                            "cran": [],
+                            "maven": [],
+                            "pypi": [
+                                {}
+                            ]
+                        }
+                    ],
+                    "provider_config": [],
+                    "spark_conf": {},
+                    "worker_node_type_flexibility": [],
+                    "workload_type": []
+                },
+                "after_sensitive": {
+                    "autoscale": [
+                        {}
+                    ],
+                    "aws_attributes": [],
+                    "azure_attributes": [],
+                    "cluster_log_conf": [],
+                    "cluster_mount_info": [],
+                    "custom_tags": {},
+                    "default_tags": {},
+                    "docker_image": [],
+                    "driver_node_type_flexibility": [],
+                    "gcp_attributes": [
+                        {}
+                    ],
+                    "init_scripts": [],
+                    "library": [
+                        {
+                            "cran": [],
+                            "maven": [
+                                {
+                                    "exclusions": []
+                                }
+                            ],
+                            "pypi": []
+                        },
+                        {
+                            "cran": [],
+                            "maven": [],
+                            "pypi": [
+                                {}
+                            ]
+                        },
+                        {
+                            "cran": [],
+                            "maven": [],
+                            "pypi": [
+                                {}
+                            ]
+                        }
+                    ],
+                    "provider_config": [],
+                    "spark_conf": {},
+                    "worker_node_type_flexibility": [],
+                    "workload_type": []
+                },
+                "after_identity": {
+                    "id": null,
+                    "workspace_id": null
+                }
+            }
+        },
+        {
+            "address": "databricks_grants.bronze",
+            "mode": "managed",
+            "type": "databricks_grants",
+            "name": "bronze",
+            "provider_name": "registry.terraform.io/databricks/databricks",
+            "change": {
+                "actions": [
+                    "delete",
+                    "create"
+                ],
+                "before": {
+                    "catalog": null,
+                    "credential": null,
+                    "external_location": null,
+                    "foreign_connection": null,
+                    "function": null,
+                    "grant": [
+                        {
+                            "principal": "analysts",
+                            "privileges": [
+                                "SELECT",
+                                "USE_SCHEMA"
+                            ]
+                        },
+                        {
+                            "principal": "data-engineers",
+                            "privileges": [
+                                "MODIFY",
+                                "SELECT",
+                                "USE_SCHEMA"
+                            ]
+                        }
+                    ],
+                    "id": "fake-databricks-grants-bronze-id",
+                    "mcp_service": null,
+                    "metastore": null,
+                    "model": null,
+                    "model_provider_service": null,
+                    "model_service": null,
+                    "pipeline": null,
+                    "provider_config": [],
+                    "recipient": null,
+                    "schema": "main.bronze",
+                    "secret": null,
+                    "share": null,
+                    "storage_credential": null,
+                    "table": null,
+                    "volume": null
+                },
+                "after": {
+                    "catalog": null,
+                    "credential": null,
+                    "external_location": null,
+                    "foreign_connection": null,
+                    "function": null,
+                    "grant": [
+                        {
+                            "principal": "analysts",
+                            "privileges": [
+                                "SELECT",
+                                "USE_SCHEMA"
+                            ]
+                        },
+                        {
+                            "principal": "data-engineers",
+                            "privileges": [
+                                "CREATE_TABLE",
+                                "MODIFY",
+                                "SELECT",
+                                "USE_SCHEMA"
+                            ]
+                        },
+                        {
+                            "principal": "ml-team",
+                            "privileges": [
+                                "SELECT",
+                                "USE_SCHEMA"
+                            ]
+                        }
+                    ],
+                    "mcp_service": null,
+                    "metastore": null,
+                    "model": null,
+                    "model_provider_service": null,
+                    "model_service": null,
+                    "pipeline": null,
+                    "recipient": null,
+                    "schema": "main_v2.bronze",
+                    "secret": null,
+                    "share": null,
+                    "storage_credential": null,
+                    "table": null,
+                    "volume": null
+                },
+                "after_unknown": {
+                    "grant": [
+                        {
+                            "privileges": [
+                                false,
+                                false
+                            ]
+                        },
+                        {
+                            "privileges": [
+                                false,
+                                false,
+                                false,
+                                false
+                            ]
+                        },
+                        {
+                            "privileges": [
+                                false,
+                                false
+                            ]
+                        }
+                    ],
+                    "id": true,
+                    "provider_config": true
+                },
+                "before_sensitive": {
+                    "grant": [
+                        {
+                            "privileges": [
+                                false,
+                                false
+                            ]
+                        },
+                        {
+                            "privileges": [
+                                false,
+                                false,
+                                false
+                            ]
+                        }
+                    ],
+                    "provider_config": []
+                },
+                "after_sensitive": {
+                    "grant": [
+                        {
+                            "privileges": [
+                                false,
+                                false
+                            ]
+                        },
+                        {
+                            "privileges": [
+                                false,
+                                false,
+                                false,
+                                false
+                            ]
+                        },
+                        {
+                            "privileges": [
+                                false,
+                                false
+                            ]
+                        }
+                    ],
+                    "provider_config": []
+                },
+                "replace_paths": [
+                    [
+                        "schema"
+                    ]
+                ],
+                "after_identity": {
+                    "id": null,
+                    "workspace_id": null
+                }
+            },
+            "action_reason": "replace_because_cannot_update"
+        },
+        {
+            "address": "databricks_job.nightly",
+            "mode": "managed",
+            "type": "databricks_job",
+            "name": "nightly",
+            "provider_name": "registry.terraform.io/databricks/databricks",
+            "change": {
+                "actions": [
+                    "update"
+                ],
+                "before": {
+                    "always_running": false,
+                    "budget_policy_id": null,
+                    "continuous": [],
+                    "control_run_state": false,
+                    "dbt_task": [],
+                    "deployment": [],
+                    "description": null,
+                    "duration_target": null,
+                    "edit_mode": null,
+                    "email_notifications": [
+                        {
+                            "no_alert_for_skipped_runs": null,
+                            "on_duration_warning_threshold_exceeded": null,
+                            "on_failure": [
+                                "data-team@example.com"
+                            ],
+                            "on_maintenance_complete": null,
+                            "on_maintenance_start": null,
+                            "on_start": null,
+                            "on_streaming_backlog_exceeded": null,
+                            "on_success": null
+                        }
+                    ],
+                    "environment": [],
+                    "environment_variables": [],
+                    "existing_cluster_id": null,
+                    "format": "fake-databricks-job-nightly-format",
+                    "git_source": [],
+                    "health": [],
+                    "id": "fake-databricks-job-nightly-id",
+                    "job_cluster": [
+                        {
+                            "job_cluster_key": "shared",
+                            "new_cluster": [
+                                {
+                                    "__apply_policy_default_values_allow_list": null,
+                                    "apply_policy_default_values": null,
+                                    "autoscale": [],
+                                    "aws_attributes": [],
+                                    "azure_attributes": [],
+                                    "cluster_id": null,
+                                    "cluster_log_conf": [],
+                                    "cluster_mount_info": [],
+                                    "cluster_name": null,
+                                    "custom_tags": null,
+                                    "data_security_mode": null,
+                                    "dependency_mode": null,
+                                    "docker_image": [],
+                                    "driver_instance_pool_id": "fake-databricks-job-nightly-driver_instance_pool_id",
+                                    "driver_node_type_flexibility": [],
+                                    "driver_node_type_id": "fake-databricks-job-nightly-driver_node_type_id",
+                                    "enable_elastic_disk": false,
+                                    "enable_local_disk_encryption": false,
+                                    "gcp_attributes": [],
+                                    "idempotency_token": null,
+                                    "init_scripts": [],
+                                    "instance_pool_id": null,
+                                    "is_single_node": null,
+                                    "kind": null,
+                                    "library": [],
+                                    "node_type_id": "n2-standard-4",
+                                    "num_workers": 2,
+                                    "policy_id": null,
+                                    "provider_config": [],
+                                    "remote_disk_throughput": null,
+                                    "runtime_engine": null,
+                                    "single_user_name": null,
+                                    "spark_conf": null,
+                                    "spark_env_vars": null,
+                                    "spark_version": "15.4.x-scala2.12",
+                                    "ssh_public_keys": null,
+                                    "total_initial_remote_disk_size": null,
+                                    "use_ml_runtime": null,
+                                    "worker_node_type_flexibility": [],
+                                    "workload_type": []
+                                }
+                            ],
+                            "serverless_compute": [],
+                            "serverless_compute_id": null
+                        }
+                    ],
+                    "library": [],
+                    "max_concurrent_runs": 1,
+                    "max_retries": null,
+                    "min_retry_interval_millis": null,
+                    "name": "nightly-pipeline",
+                    "new_cluster": [],
+                    "notebook_task": [],
+                    "notification_settings": [],
+                    "parameter": [],
+                    "parent_path": null,
+                    "performance_target": null,
+                    "pipeline_task": [],
+                    "provider_config": [],
+                    "python_wheel_task": [],
+                    "queue": [],
+                    "retry_on_timeout": null,
+                    "run_as": [],
+                    "run_job_task": [],
+                    "schedule": [
+                        {
+                            "pause_status": "UNPAUSED",
+                            "quartz_cron_expression": "0 0 2 * * ?",
+                            "sql_condition": [],
+                            "timezone_id": "Europe/Brussels"
+                        }
+                    ],
+                    "spark_jar_task": [],
+                    "spark_python_task": [],
+                    "spark_submit_task": [],
+                    "tags": null,
+                    "task": [
+                        {
+                            "ai_function_task": [],
+                            "ai_runtime_task": [],
+                            "alert_task": [],
+                            "clean_rooms_notebook_task": [],
+                            "compute": [],
+                            "condition_task": [],
+                            "dashboard_task": [],
+                            "dbt_cloud_task": [],
+                            "dbt_platform_task": [],
+                            "dbt_task": [],
+                            "depends_on": [],
+                            "description": null,
+                            "disable_auto_optimization": null,
+                            "disabled": null,
+                            "email_notifications": [],
+                            "environment_key": null,
+                            "environment_variables_key": null,
+                            "existing_cluster_id": null,
+                            "for_each_task": [],
+                            "gen_ai_compute_task": [],
+                            "health": [],
+                            "job_cluster_key": "shared",
+                            "library": [],
+                            "max_retries": null,
+                            "min_retry_interval_millis": null,
+                            "new_cluster": [],
+                            "notebook_task": [
+                                {
+                                    "base_parameters": {
+                                        "source": "gs://raw"
+                                    },
+                                    "notebook_path": "/Repos/data/pipeline/ingest",
+                                    "source": null,
+                                    "warehouse_id": null
+                                }
+                            ],
+                            "notification_settings": [],
+                            "pipeline_task": [],
+                            "power_bi_task": [],
+                            "python_operator_task": [],
+                            "python_wheel_task": [],
+                            "retry_on_timeout": false,
+                            "run_if": null,
+                            "run_job_task": [],
+                            "spark_jar_task": [],
+                            "spark_python_task": [],
+                            "spark_submit_task": [],
+                            "sql_task": [],
+                            "task_key": "ingest",
+                            "timeout_seconds": null,
+                            "webhook_notifications": []
+                        },
+                        {
+                            "ai_function_task": [],
+                            "ai_runtime_task": [],
+                            "alert_task": [],
+                            "clean_rooms_notebook_task": [],
+                            "compute": [],
+                            "condition_task": [],
+                            "dashboard_task": [],
+                            "dbt_cloud_task": [],
+                            "dbt_platform_task": [],
+                            "dbt_task": [],
+                            "depends_on": [
+                                {
+                                    "outcome": null,
+                                    "task_key": "ingest"
+                                }
+                            ],
+                            "description": null,
+                            "disable_auto_optimization": null,
+                            "disabled": null,
+                            "email_notifications": [],
+                            "environment_key": null,
+                            "environment_variables_key": null,
+                            "existing_cluster_id": null,
+                            "for_each_task": [],
+                            "gen_ai_compute_task": [],
+                            "health": [],
+                            "job_cluster_key": "shared",
+                            "library": [],
+                            "max_retries": null,
+                            "min_retry_interval_millis": null,
+                            "new_cluster": [],
+                            "notebook_task": [
+                                {
+                                    "base_parameters": null,
+                                    "notebook_path": "/Repos/data/pipeline/transform",
+                                    "source": null,
+                                    "warehouse_id": null
+                                }
+                            ],
+                            "notification_settings": [],
+                            "pipeline_task": [],
+                            "power_bi_task": [],
+                            "python_operator_task": [],
+                            "python_wheel_task": [],
+                            "retry_on_timeout": false,
+                            "run_if": null,
+                            "run_job_task": [],
+                            "spark_jar_task": [],
+                            "spark_python_task": [],
+                            "spark_submit_task": [],
+                            "sql_task": [],
+                            "task_key": "transform",
+                            "timeout_seconds": null,
+                            "webhook_notifications": []
+                        }
+                    ],
+                    "timeout_seconds": null,
+                    "timeouts": null,
+                    "trigger": [],
+                    "triggers": [],
+                    "url": "fake-databricks-job-nightly-url",
+                    "usage_policy_id": null,
+                    "webhook_notifications": []
+                },
+                "after": {
+                    "always_running": false,
+                    "budget_policy_id": null,
+                    "continuous": [],
+                    "control_run_state": false,
+                    "dbt_task": [],
+                    "deployment": [],
+                    "description": null,
+                    "duration_target": null,
+                    "edit_mode": null,
+                    "email_notifications": [
+                        {
+                            "no_alert_for_skipped_runs": false,
+                            "on_duration_warning_threshold_exceeded": [],
+                            "on_failure": [
+                                "data-oncall@example.com",
+                                "data-team@example.com"
+                            ],
+                            "on_maintenance_complete": [],
+                            "on_maintenance_start": [],
+                            "on_start": [],
+                            "on_streaming_backlog_exceeded": [],
+                            "on_success": []
+                        }
+                    ],
+                    "environment": [],
+                    "environment_variables": [],
+                    "existing_cluster_id": null,
+                    "format": "fake-databricks-job-nightly-format",
+                    "git_source": [],
+                    "health": [],
+                    "id": "fake-databricks-job-nightly-id",
+                    "job_cluster": [
+                        {
+                            "job_cluster_key": "shared",
+                            "new_cluster": [
+                                {
+                                    "__apply_policy_default_values_allow_list": [],
+                                    "apply_policy_default_values": false,
+                                    "autoscale": [],
+                                    "aws_attributes": [],
+                                    "azure_attributes": [],
+                                    "cluster_id": "",
+                                    "cluster_log_conf": [],
+                                    "cluster_mount_info": [],
+                                    "cluster_name": "",
+                                    "custom_tags": {},
+                                    "data_security_mode": "",
+                                    "dependency_mode": "",
+                                    "docker_image": [],
+                                    "driver_instance_pool_id": "fake-databricks-job-nightly-driver_instance_pool_id",
+                                    "driver_node_type_flexibility": [],
+                                    "driver_node_type_id": "fake-databricks-job-nightly-driver_node_type_id",
+                                    "enable_elastic_disk": false,
+                                    "enable_local_disk_encryption": false,
+                                    "gcp_attributes": [],
+                                    "idempotency_token": "",
+                                    "init_scripts": [],
+                                    "instance_pool_id": "",
+                                    "is_single_node": false,
+                                    "kind": "",
+                                    "library": [],
+                                    "node_type_id": "n2-standard-4",
+                                    "num_workers": 4,
+                                    "policy_id": "",
+                                    "provider_config": [],
+                                    "remote_disk_throughput": 0,
+                                    "runtime_engine": "",
+                                    "single_user_name": "",
+                                    "spark_conf": {},
+                                    "spark_env_vars": {},
+                                    "spark_version": "15.4.x-scala2.12",
+                                    "ssh_public_keys": [],
+                                    "total_initial_remote_disk_size": 0,
+                                    "use_ml_runtime": false,
+                                    "worker_node_type_flexibility": [],
+                                    "workload_type": []
+                                }
+                            ],
+                            "serverless_compute": [],
+                            "serverless_compute_id": ""
+                        }
+                    ],
+                    "library": [],
+                    "max_concurrent_runs": 1,
+                    "max_retries": null,
+                    "min_retry_interval_millis": null,
+                    "name": "nightly-pipeline",
+                    "new_cluster": [],
+                    "notebook_task": [],
+                    "notification_settings": [],
+                    "parameter": [],
+                    "parent_path": null,
+                    "performance_target": null,
+                    "pipeline_task": [],
+                    "provider_config": [],
+                    "python_wheel_task": [],
+                    "queue": [],
+                    "retry_on_timeout": null,
+                    "run_as": [],
+                    "run_job_task": [],
+                    "schedule": [
+                        {
+                            "pause_status": "UNPAUSED",
+                            "quartz_cron_expression": "0 0 3 * * ?",
+                            "sql_condition": [],
+                            "timezone_id": "Europe/Brussels"
+                        }
+                    ],
+                    "spark_jar_task": [],
+                    "spark_python_task": [],
+                    "spark_submit_task": [],
+                    "tags": null,
+                    "task": [
+                        {
+                            "ai_function_task": [],
+                            "ai_runtime_task": [],
+                            "alert_task": [],
+                            "clean_rooms_notebook_task": [],
+                            "compute": [],
+                            "condition_task": [],
+                            "dashboard_task": [],
+                            "dbt_cloud_task": [],
+                            "dbt_platform_task": [],
+                            "dbt_task": [],
+                            "depends_on": [],
+                            "description": "",
+                            "disable_auto_optimization": false,
+                            "disabled": false,
+                            "email_notifications": [],
+                            "environment_key": "",
+                            "environment_variables_key": "",
+                            "existing_cluster_id": "",
+                            "for_each_task": [],
+                            "gen_ai_compute_task": [],
+                            "health": [],
+                            "job_cluster_key": "shared",
+                            "library": [],
+                            "max_retries": 0,
+                            "min_retry_interval_millis": 0,
+                            "new_cluster": [],
+                            "notebook_task": [
+                                {
+                                    "base_parameters": {
+                                        "source": "gs://raw-v2"
+                                    },
+                                    "notebook_path": "/Repos/data/pipeline/ingest",
+                                    "source": "",
+                                    "warehouse_id": ""
+                                }
+                            ],
+                            "notification_settings": [],
+                            "pipeline_task": [],
+                            "power_bi_task": [],
+                            "python_operator_task": [],
+                            "python_wheel_task": [],
+                            "retry_on_timeout": false,
+                            "run_if": "",
+                            "run_job_task": [],
+                            "spark_jar_task": [],
+                            "spark_python_task": [],
+                            "spark_submit_task": [],
+                            "sql_task": [],
+                            "task_key": "ingest",
+                            "timeout_seconds": 0,
+                            "webhook_notifications": []
+                        },
+                        {
+                            "ai_function_task": [],
+                            "ai_runtime_task": [],
+                            "alert_task": [],
+                            "clean_rooms_notebook_task": [],
+                            "compute": [],
+                            "condition_task": [],
+                            "dashboard_task": [],
+                            "dbt_cloud_task": [],
+                            "dbt_platform_task": [],
+                            "dbt_task": [],
+                            "depends_on": [
+                                {
+                                    "outcome": "",
+                                    "task_key": "ingest"
+                                }
+                            ],
+                            "description": "",
+                            "disable_auto_optimization": false,
+                            "disabled": false,
+                            "email_notifications": [],
+                            "environment_key": "",
+                            "environment_variables_key": "",
+                            "existing_cluster_id": "",
+                            "for_each_task": [],
+                            "gen_ai_compute_task": [],
+                            "health": [],
+                            "job_cluster_key": "shared",
+                            "library": [],
+                            "max_retries": 0,
+                            "min_retry_interval_millis": 0,
+                            "new_cluster": [],
+                            "notebook_task": [
+                                {
+                                    "base_parameters": {},
+                                    "notebook_path": "/Repos/data/pipeline/validate",
+                                    "source": "",
+                                    "warehouse_id": ""
+                                }
+                            ],
+                            "notification_settings": [],
+                            "pipeline_task": [],
+                            "power_bi_task": [],
+                            "python_operator_task": [],
+                            "python_wheel_task": [],
+                            "retry_on_timeout": false,
+                            "run_if": "",
+                            "run_job_task": [],
+                            "spark_jar_task": [],
+                            "spark_python_task": [],
+                            "spark_submit_task": [],
+                            "sql_task": [],
+                            "task_key": "validate",
+                            "timeout_seconds": 0,
+                            "webhook_notifications": []
+                        },
+                        {
+                            "ai_function_task": [],
+                            "ai_runtime_task": [],
+                            "alert_task": [],
+                            "clean_rooms_notebook_task": [],
+                            "compute": [],
+                            "condition_task": [],
+                            "dashboard_task": [],
+                            "dbt_cloud_task": [],
+                            "dbt_platform_task": [],
+                            "dbt_task": [],
+                            "depends_on": [
+                                {
+                                    "outcome": null,
+                                    "task_key": "validate"
+                                }
+                            ],
+                            "description": null,
+                            "disable_auto_optimization": null,
+                            "disabled": null,
+                            "email_notifications": [],
+                            "environment_key": null,
+                            "environment_variables_key": null,
+                            "existing_cluster_id": null,
+                            "for_each_task": [],
+                            "gen_ai_compute_task": [],
+                            "health": [],
+                            "job_cluster_key": "shared",
+                            "library": [],
+                            "max_retries": null,
+                            "min_retry_interval_millis": null,
+                            "new_cluster": [],
+                            "notebook_task": [
+                                {
+                                    "base_parameters": null,
+                                    "notebook_path": "/Repos/data/pipeline/transform",
+                                    "source": null,
+                                    "warehouse_id": null
+                                }
+                            ],
+                            "notification_settings": [],
+                            "pipeline_task": [],
+                            "power_bi_task": [],
+                            "python_operator_task": [],
+                            "python_wheel_task": [],
+                            "retry_on_timeout": null,
+                            "run_if": null,
+                            "run_job_task": [],
+                            "spark_jar_task": [],
+                            "spark_python_task": [],
+                            "spark_submit_task": [],
+                            "sql_task": [],
+                            "task_key": "transform",
+                            "timeout_seconds": null,
+                            "webhook_notifications": []
+                        }
+                    ],
+                    "timeout_seconds": null,
+                    "timeouts": null,
+                    "trigger": [],
+                    "triggers": [],
+                    "url": "fake-databricks-job-nightly-url",
+                    "usage_policy_id": null,
+                    "webhook_notifications": []
+                },
+                "after_unknown": {},
+                "before_sensitive": {
+                    "continuous": [],
+                    "dbt_task": [],
+                    "deployment": [],
+                    "email_notifications": [
+                        {
+                            "on_failure": [
+                                false
+                            ]
+                        }
+                    ],
+                    "environment": [],
+                    "environment_variables": [],
+                    "git_source": [],
+                    "health": [],
+                    "job_cluster": [
+                        {
+                            "new_cluster": [
+                                {
+                                    "autoscale": [],
+                                    "aws_attributes": [],
+                                    "azure_attributes": [],
+                                    "cluster_log_conf": [],
+                                    "cluster_mount_info": [],
+                                    "docker_image": [],
+                                    "driver_node_type_flexibility": [],
+                                    "gcp_attributes": [],
+                                    "init_scripts": [],
+                                    "library": [],
+                                    "provider_config": [],
+                                    "worker_node_type_flexibility": [],
+                                    "workload_type": []
+                                }
+                            ],
+                            "serverless_compute": []
+                        }
+                    ],
+                    "library": [],
+                    "new_cluster": [],
+                    "notebook_task": [],
+                    "notification_settings": [],
+                    "parameter": [],
+                    "pipeline_task": [],
+                    "provider_config": [],
+                    "python_wheel_task": [],
+                    "queue": [],
+                    "run_as": [],
+                    "run_job_task": [],
+                    "schedule": [
+                        {
+                            "sql_condition": []
+                        }
+                    ],
+                    "spark_jar_task": [],
+                    "spark_python_task": [],
+                    "spark_submit_task": [],
+                    "task": [
+                        {
+                            "ai_function_task": [],
+                            "ai_runtime_task": [],
+                            "alert_task": [],
+                            "clean_rooms_notebook_task": [],
+                            "compute": [],
+                            "condition_task": [],
+                            "dashboard_task": [],
+                            "dbt_cloud_task": [],
+                            "dbt_platform_task": [],
+                            "dbt_task": [],
+                            "depends_on": [],
+                            "email_notifications": [],
+                            "for_each_task": [],
+                            "gen_ai_compute_task": [],
+                            "health": [],
+                            "library": [],
+                            "new_cluster": [],
+                            "notebook_task": [
+                                {
+                                    "base_parameters": {}
+                                }
+                            ],
+                            "notification_settings": [],
+                            "pipeline_task": [],
+                            "power_bi_task": [],
+                            "python_operator_task": [],
+                            "python_wheel_task": [],
+                            "run_job_task": [],
+                            "spark_jar_task": [],
+                            "spark_python_task": [],
+                            "spark_submit_task": [],
+                            "sql_task": [],
+                            "webhook_notifications": []
+                        },
+                        {
+                            "ai_function_task": [],
+                            "ai_runtime_task": [],
+                            "alert_task": [],
+                            "clean_rooms_notebook_task": [],
+                            "compute": [],
+                            "condition_task": [],
+                            "dashboard_task": [],
+                            "dbt_cloud_task": [],
+                            "dbt_platform_task": [],
+                            "dbt_task": [],
+                            "depends_on": [
+                                {}
+                            ],
+                            "email_notifications": [],
+                            "for_each_task": [],
+                            "gen_ai_compute_task": [],
+                            "health": [],
+                            "library": [],
+                            "new_cluster": [],
+                            "notebook_task": [
+                                {}
+                            ],
+                            "notification_settings": [],
+                            "pipeline_task": [],
+                            "power_bi_task": [],
+                            "python_operator_task": [],
+                            "python_wheel_task": [],
+                            "run_job_task": [],
+                            "spark_jar_task": [],
+                            "spark_python_task": [],
+                            "spark_submit_task": [],
+                            "sql_task": [],
+                            "webhook_notifications": []
+                        }
+                    ],
+                    "trigger": [],
+                    "triggers": [],
+                    "webhook_notifications": []
+                },
+                "after_sensitive": {
+                    "continuous": [],
+                    "dbt_task": [],
+                    "deployment": [],
+                    "email_notifications": [
+                        {
+                            "on_duration_warning_threshold_exceeded": [],
+                            "on_failure": [
+                                false,
+                                false
+                            ],
+                            "on_maintenance_complete": [],
+                            "on_maintenance_start": [],
+                            "on_start": [],
+                            "on_streaming_backlog_exceeded": [],
+                            "on_success": []
+                        }
+                    ],
+                    "environment": [],
+                    "environment_variables": [],
+                    "git_source": [],
+                    "health": [],
+                    "job_cluster": [
+                        {
+                            "new_cluster": [
+                                {
+                                    "__apply_policy_default_values_allow_list": [],
+                                    "autoscale": [],
+                                    "aws_attributes": [],
+                                    "azure_attributes": [],
+                                    "cluster_log_conf": [],
+                                    "cluster_mount_info": [],
+                                    "custom_tags": {},
+                                    "docker_image": [],
+                                    "driver_node_type_flexibility": [],
+                                    "gcp_attributes": [],
+                                    "init_scripts": [],
+                                    "library": [],
+                                    "provider_config": [],
+                                    "spark_conf": {},
+                                    "spark_env_vars": {},
+                                    "ssh_public_keys": [],
+                                    "worker_node_type_flexibility": [],
+                                    "workload_type": []
+                                }
+                            ],
+                            "serverless_compute": []
+                        }
+                    ],
+                    "library": [],
+                    "new_cluster": [],
+                    "notebook_task": [],
+                    "notification_settings": [],
+                    "parameter": [],
+                    "pipeline_task": [],
+                    "provider_config": [],
+                    "python_wheel_task": [],
+                    "queue": [],
+                    "run_as": [],
+                    "run_job_task": [],
+                    "schedule": [
+                        {
+                            "sql_condition": []
+                        }
+                    ],
+                    "spark_jar_task": [],
+                    "spark_python_task": [],
+                    "spark_submit_task": [],
+                    "task": [
+                        {
+                            "ai_function_task": [],
+                            "ai_runtime_task": [],
+                            "alert_task": [],
+                            "clean_rooms_notebook_task": [],
+                            "compute": [],
+                            "condition_task": [],
+                            "dashboard_task": [],
+                            "dbt_cloud_task": [],
+                            "dbt_platform_task": [],
+                            "dbt_task": [],
+                            "depends_on": [],
+                            "email_notifications": [],
+                            "for_each_task": [],
+                            "gen_ai_compute_task": [],
+                            "health": [],
+                            "library": [],
+                            "new_cluster": [],
+                            "notebook_task": [
+                                {
+                                    "base_parameters": {}
+                                }
+                            ],
+                            "notification_settings": [],
+                            "pipeline_task": [],
+                            "power_bi_task": [],
+                            "python_operator_task": [],
+                            "python_wheel_task": [],
+                            "run_job_task": [],
+                            "spark_jar_task": [],
+                            "spark_python_task": [],
+                            "spark_submit_task": [],
+                            "sql_task": [],
+                            "webhook_notifications": []
+                        },
+                        {
+                            "ai_function_task": [],
+                            "ai_runtime_task": [],
+                            "alert_task": [],
+                            "clean_rooms_notebook_task": [],
+                            "compute": [],
+                            "condition_task": [],
+                            "dashboard_task": [],
+                            "dbt_cloud_task": [],
+                            "dbt_platform_task": [],
+                            "dbt_task": [],
+                            "depends_on": [
+                                {}
+                            ],
+                            "email_notifications": [],
+                            "for_each_task": [],
+                            "gen_ai_compute_task": [],
+                            "health": [],
+                            "library": [],
+                            "new_cluster": [],
+                            "notebook_task": [
+                                {
+                                    "base_parameters": {}
+                                }
+                            ],
+                            "notification_settings": [],
+                            "pipeline_task": [],
+                            "power_bi_task": [],
+                            "python_operator_task": [],
+                            "python_wheel_task": [],
+                            "run_job_task": [],
+                            "spark_jar_task": [],
+                            "spark_python_task": [],
+                            "spark_submit_task": [],
+                            "sql_task": [],
+                            "webhook_notifications": []
+                        },
+                        {
+                            "ai_function_task": [],
+                            "ai_runtime_task": [],
+                            "alert_task": [],
+                            "clean_rooms_notebook_task": [],
+                            "compute": [],
+                            "condition_task": [],
+                            "dashboard_task": [],
+                            "dbt_cloud_task": [],
+                            "dbt_platform_task": [],
+                            "dbt_task": [],
+                            "depends_on": [
+                                {}
+                            ],
+                            "email_notifications": [],
+                            "for_each_task": [],
+                            "gen_ai_compute_task": [],
+                            "health": [],
+                            "library": [],
+                            "new_cluster": [],
+                            "notebook_task": [
+                                {}
+                            ],
+                            "notification_settings": [],
+                            "pipeline_task": [],
+                            "power_bi_task": [],
+                            "python_operator_task": [],
+                            "python_wheel_task": [],
+                            "run_job_task": [],
+                            "spark_jar_task": [],
+                            "spark_python_task": [],
+                            "spark_submit_task": [],
+                            "sql_task": [],
+                            "webhook_notifications": []
+                        }
+                    ],
+                    "trigger": [],
+                    "triggers": [],
+                    "webhook_notifications": []
+                },
+                "after_identity": {
+                    "id": null,
+                    "workspace_id": null
+                }
+            }
+        },
+        {
+            "address": "databricks_permissions.etl_cluster",
+            "mode": "managed",
+            "type": "databricks_permissions",
+            "name": "etl_cluster",
+            "provider_name": "registry.terraform.io/databricks/databricks",
+            "change": {
+                "actions": [
+                    "update"
+                ],
+                "before": {
+                    "access_control": [
+                        {
+                            "group_name": "analysts",
+                            "permission_level": "CAN_ATTACH_TO",
+                            "service_principal_name": "",
+                            "user_name": ""
+                        },
+                        {
+                            "group_name": "data-engineers",
+                            "permission_level": "CAN_RESTART",
+                            "service_principal_name": "",
+                            "user_name": ""
+                        }
+                    ],
+                    "alert_v2_id": null,
+                    "app_name": null,
+                    "authorization": null,
+                    "cluster_id": "fake-databricks-cluster-etl-id",
+                    "cluster_policy_id": null,
+                    "dashboard_id": null,
+                    "database_instance_name": null,
+                    "database_project_name": null,
+                    "directory_id": null,
+                    "directory_path": null,
+                    "experiment_id": null,
+                    "id": "fake-databricks-permissions-etl_cluster-id",
+                    "instance_pool_id": null,
+                    "job_id": null,
+                    "knowledge_assistant_id": null,
+                    "notebook_id": null,
+                    "notebook_path": null,
+                    "object_type": "fake-databricks-permissions-etl_cluster-object_type",
+                    "pipeline_id": null,
+                    "provider_config": [],
+                    "registered_model_id": null,
+                    "repo_id": null,
+                    "repo_path": null,
+                    "serving_endpoint_id": null,
+                    "sql_alert_id": null,
+                    "sql_dashboard_id": null,
+                    "sql_endpoint_id": null,
+                    "sql_query_id": null,
+                    "supervisor_agent_id": null,
+                    "vector_search_endpoint_id": null,
+                    "workspace_file_id": null,
+                    "workspace_file_path": null
+                },
+                "after": {
+                    "access_control": [
+                        {
+                            "group_name": "",
+                            "permission_level": "CAN_RESTART",
+                            "service_principal_name": "11111111-2222-3333-4444-555555555555",
+                            "user_name": ""
+                        },
+                        {
+                            "group_name": "analysts",
+                            "permission_level": "CAN_ATTACH_TO",
+                            "service_principal_name": null,
+                            "user_name": null
+                        },
+                        {
+                            "group_name": "data-engineers",
+                            "permission_level": "CAN_MANAGE",
+                            "service_principal_name": "",
+                            "user_name": ""
+                        }
+                    ],
+                    "alert_v2_id": null,
+                    "app_name": null,
+                    "authorization": null,
+                    "cluster_id": "fake-databricks-cluster-etl-id",
+                    "cluster_policy_id": null,
+                    "dashboard_id": null,
+                    "database_instance_name": null,
+                    "database_project_name": null,
+                    "directory_id": null,
+                    "directory_path": null,
+                    "experiment_id": null,
+                    "id": "fake-databricks-permissions-etl_cluster-id",
+                    "instance_pool_id": null,
+                    "job_id": null,
+                    "knowledge_assistant_id": null,
+                    "notebook_id": null,
+                    "notebook_path": null,
+                    "object_type": "fake-databricks-permissions-etl_cluster-object_type",
+                    "pipeline_id": null,
+                    "provider_config": [],
+                    "registered_model_id": null,
+                    "repo_id": null,
+                    "repo_path": null,
+                    "serving_endpoint_id": null,
+                    "sql_alert_id": null,
+                    "sql_dashboard_id": null,
+                    "sql_endpoint_id": null,
+                    "sql_query_id": null,
+                    "supervisor_agent_id": null,
+                    "vector_search_endpoint_id": null,
+                    "workspace_file_id": null,
+                    "workspace_file_path": null
+                },
+                "after_unknown": {},
+                "before_sensitive": {
+                    "access_control": [
+                        {},
+                        {}
+                    ],
+                    "provider_config": []
+                },
+                "after_sensitive": {
+                    "access_control": [
+                        {},
+                        {},
+                        {}
+                    ],
+                    "provider_config": []
+                },
+                "after_identity": {
+                    "id": null,
+                    "workspace_id": null
+                }
+            }
+        },
+        {
+            "address": "databricks_schema.bronze",
+            "mode": "managed",
+            "type": "databricks_schema",
+            "name": "bronze",
+            "provider_name": "registry.terraform.io/databricks/databricks",
+            "change": {
+                "actions": [
+                    "delete",
+                    "create"
+                ],
+                "before": {
+                    "catalog_name": "main",
+                    "comment": "raw ingested data",
+                    "enable_predictive_optimization": "fake-databricks-schema-bronze-enable_predictive_optimization",
+                    "force_destroy": false,
+                    "id": "fake-databricks-schema-bronze-id",
+                    "metastore_id": "fake-databricks-schema-bronze-metastore_id",
+                    "name": "bronze",
+                    "owner": "fake-databricks-schema-bronze-owner",
+                    "properties": {
+                        "owner_team": "data"
+                    },
+                    "provider_config": [],
+                    "schema_id": "fake-databricks-schema-bronze-schema_id",
+                    "storage_root": null
+                },
+                "after": {
+                    "catalog_name": "main_v2",
+                    "comment": "raw ingested data",
+                    "force_destroy": false,
+                    "name": "bronze",
+                    "properties": {
+                        "owner_team": "data"
+                    },
+                    "storage_root": null
+                },
+                "after_unknown": {
+                    "enable_predictive_optimization": true,
+                    "id": true,
+                    "metastore_id": true,
+                    "owner": true,
+                    "properties": {},
+                    "provider_config": true,
+                    "schema_id": true
+                },
+                "before_sensitive": {
+                    "properties": {},
+                    "provider_config": []
+                },
+                "after_sensitive": {
+                    "properties": {},
+                    "provider_config": []
+                },
+                "replace_paths": [
+                    [
+                        "catalog_name"
+                    ]
+                ],
+                "after_identity": {
+                    "id": null,
+                    "workspace_id": null
+                }
+            },
+            "action_reason": "replace_because_cannot_update"
+        },
+        {
+            "address": "databricks_secret.api_key",
+            "mode": "managed",
+            "type": "databricks_secret",
+            "name": "api_key",
+            "provider_name": "registry.terraform.io/databricks/databricks",
+            "change": {
+                "actions": [
+                    "update"
+                ],
+                "before": {
+                    "config_reference": "fake-databricks-secret-api_key-config_reference",
+                    "id": "fake-databricks-secret-api_key-id",
+                    "key": "api-key",
+                    "last_updated_timestamp": 0,
+                    "provider_config": [],
+                    "scope": "app",
+                    "string_value": "fake-api-key-1",
+                    "string_value_wo": null,
+                    "string_value_wo_version": null
+                },
+                "after": {
+                    "config_reference": "fake-databricks-secret-api_key-config_reference",
+                    "id": "fake-databricks-secret-api_key-id",
+                    "key": "api-key",
+                    "last_updated_timestamp": 0,
+                    "provider_config": [],
+                    "scope": "app",
+                    "string_value": "fake-api-key-1-rotated",
+                    "string_value_wo": null,
+                    "string_value_wo_version": null
+                },
+                "after_unknown": {},
+                "before_sensitive": {
+                    "provider_config": [],
+                    "string_value": true,
+                    "string_value_wo": true
+                },
+                "after_sensitive": {
+                    "provider_config": [],
+                    "string_value": true,
+                    "string_value_wo": true
+                },
+                "after_identity": {
+                    "id": null,
+                    "workspace_id": null
+                }
+            }
+        },
+        {
+            "address": "databricks_secret_scope.app",
+            "mode": "managed",
+            "type": "databricks_secret_scope",
+            "name": "app",
+            "provider_name": "registry.terraform.io/databricks/databricks",
+            "change": {
+                "actions": [
+                    "no-op"
+                ],
+                "before": {
+                    "backend_type": "fake-databricks-secret-scope-app-backend_type",
+                    "id": "fake-databricks-secret-scope-app-id",
+                    "initial_manage_principal": null,
+                    "keyvault_metadata": [],
+                    "name": "app",
+                    "provider_config": []
+                },
+                "after": {
+                    "backend_type": "fake-databricks-secret-scope-app-backend_type",
+                    "id": "fake-databricks-secret-scope-app-id",
+                    "initial_manage_principal": null,
+                    "keyvault_metadata": [],
+                    "name": "app",
+                    "provider_config": []
+                },
+                "after_unknown": {},
+                "before_sensitive": {
+                    "keyvault_metadata": [],
+                    "provider_config": []
+                },
+                "after_sensitive": {
+                    "keyvault_metadata": [],
+                    "provider_config": []
+                }
+            }
+        },
+        {
+            "address": "databricks_sql_endpoint.bi",
+            "mode": "managed",
+            "type": "databricks_sql_endpoint",
+            "name": "bi",
+            "provider_name": "registry.terraform.io/databricks/databricks",
+            "change": {
+                "actions": [
+                    "update"
+                ],
+                "before": {
+                    "auto_stop_mins": 20,
+                    "channel": [],
+                    "cluster_size": "Small",
+                    "creator_name": "fake-databricks-sql-endpoint-bi-creator_name",
+                    "customer_version_label": "fake-databricks-sql-endpoint-bi-customer_version_label",
+                    "data_source_id": "fake-databricks-sql-endpoint-bi-data_source_id",
+                    "enable_photon": true,
+                    "enable_serverless_compute": false,
+                    "health": [],
+                    "id": "fake-databricks-sql-endpoint-bi-id",
+                    "instance_profile_arn": null,
+                    "jdbc_url": "fake-databricks-sql-endpoint-bi-jdbc_url",
+                    "max_dbu": 0,
+                    "max_num_clusters": 1,
+                    "min_num_clusters": null,
+                    "name": "bi-warehouse",
+                    "no_wait": null,
+                    "num_active_sessions": 0,
+                    "num_clusters": 0,
+                    "odbc_params": [],
+                    "provider_config": [],
+                    "spot_instance_policy": "COST_OPTIMIZED",
+                    "state": "fake-databricks-sql-endpoint-bi-state",
+                    "statement_timeout": 0,
+                    "tags": [
+                        {
+                            "custom_tags": [
+                                {
+                                    "key": "team",
+                                    "value": "analytics"
+                                },
+                                {
+                                    "key": "env",
+                                    "value": "staging"
+                                }
+                            ]
+                        }
+                    ],
+                    "timeouts": null,
+                    "warehouse_type": null
+                },
+                "after": {
+                    "auto_stop_mins": 20,
+                    "channel": [],
+                    "cluster_size": "Medium",
+                    "creator_name": "fake-databricks-sql-endpoint-bi-creator_name",
+                    "customer_version_label": "fake-databricks-sql-endpoint-bi-customer_version_label",
+                    "data_source_id": "fake-databricks-sql-endpoint-bi-data_source_id",
+                    "enable_photon": true,
+                    "enable_serverless_compute": false,
+                    "health": [],
+                    "id": "fake-databricks-sql-endpoint-bi-id",
+                    "instance_profile_arn": null,
+                    "jdbc_url": "fake-databricks-sql-endpoint-bi-jdbc_url",
+                    "max_dbu": 0,
+                    "max_num_clusters": 3,
+                    "min_num_clusters": null,
+                    "name": "bi-warehouse",
+                    "no_wait": null,
+                    "num_active_sessions": 0,
+                    "num_clusters": 0,
+                    "odbc_params": [],
+                    "provider_config": [],
+                    "spot_instance_policy": "COST_OPTIMIZED",
+                    "state": "fake-databricks-sql-endpoint-bi-state",
+                    "statement_timeout": 0,
+                    "tags": [
+                        {
+                            "custom_tags": [
+                                {
+                                    "key": "team",
+                                    "value": "analytics"
+                                },
+                                {
+                                    "key": "env",
+                                    "value": "prod"
+                                }
+                            ]
+                        }
+                    ],
+                    "timeouts": null,
+                    "warehouse_type": null
+                },
+                "after_unknown": {},
+                "before_sensitive": {
+                    "channel": [],
+                    "health": [],
+                    "odbc_params": [],
+                    "provider_config": [],
+                    "tags": [
+                        {
+                            "custom_tags": [
+                                {},
+                                {}
+                            ]
+                        }
+                    ]
+                },
+                "after_sensitive": {
+                    "channel": [],
+                    "health": [],
+                    "odbc_params": [],
+                    "provider_config": [],
+                    "tags": [
+                        {
+                            "custom_tags": [
+                                {},
+                                {}
+                            ]
+                        }
+                    ]
+                },
+                "after_identity": {
+                    "id": null,
+                    "workspace_id": null
+                }
+            }
+        }
+    ],
+    "prior_state": {
+        "format_version": "1.0",
+        "terraform_version": "1.17.3",
+        "values": {
+            "root_module": {
+                "resources": [
+                    {
+                        "address": "databricks_cluster.etl",
+                        "mode": "managed",
+                        "type": "databricks_cluster",
+                        "name": "etl",
+                        "provider_name": "registry.terraform.io/databricks/databricks",
+                        "schema_version": 4,
+                        "values": {
+                            "apply_policy_default_values": null,
+                            "autoscale": [
+                                {
+                                    "max_workers": 4,
+                                    "min_workers": 2
+                                }
+                            ],
+                            "autotermination_minutes": 60,
+                            "aws_attributes": [],
+                            "azure_attributes": [],
+                            "clear_cloud_attributes_on_remove": false,
+                            "cluster_id": "fake-databricks-cluster-etl-cluster_id",
+                            "cluster_log_conf": [],
+                            "cluster_mount_info": [],
+                            "cluster_name": "etl",
+                            "custom_tags": {
+                                "cost": "etl",
+                                "team": "data"
+                            },
+                            "data_security_mode": null,
+                            "default_tags": {},
+                            "dependency_mode": null,
+                            "docker_image": [],
+                            "driver_instance_pool_id": "fake-databricks-cluster-etl-driver_instance_pool_id",
+                            "driver_node_type_flexibility": [],
+                            "driver_node_type_id": "fake-databricks-cluster-etl-driver_node_type_id",
+                            "enable_elastic_disk": false,
+                            "enable_local_disk_encryption": false,
+                            "gcp_attributes": [
+                                {
+                                    "availability": "PREEMPTIBLE_WITH_FALLBACK_GCP",
+                                    "boot_disk_size": null,
+                                    "confidential_compute_type": null,
+                                    "first_on_demand": null,
+                                    "google_service_account": null,
+                                    "local_ssd_count": 1,
+                                    "use_preemptible_executors": null,
+                                    "zone_id": "europe-west1-b"
+                                }
+                            ],
+                            "id": "fake-databricks-cluster-etl-id",
+                            "idempotency_token": null,
+                            "init_scripts": [],
+                            "instance_pool_id": null,
+                            "is_pinned": null,
+                            "is_single_node": null,
+                            "kind": null,
+                            "library": [
+                                {
+                                    "cran": [],
+                                    "egg": "",
+                                    "jar": "",
+                                    "maven": [],
+                                    "pypi": [
+                                        {
+                                            "package": "pandas==2.2.2",
+                                            "repo": ""
+                                        }
+                                    ],
+                                    "requirements": "",
+                                    "whl": ""
+                                },
+                                {
+                                    "cran": [],
+                                    "egg": "",
+                                    "jar": "",
+                                    "maven": [],
+                                    "pypi": [
+                                        {
+                                            "package": "requests==2.31.0",
+                                            "repo": ""
+                                        }
+                                    ],
+                                    "requirements": "",
+                                    "whl": ""
+                                }
+                            ],
+                            "no_wait": null,
+                            "node_type_id": "n2-highmem-4",
+                            "num_workers": 0,
+                            "policy_id": null,
+                            "provider_config": [],
+                            "remote_disk_throughput": null,
+                            "runtime_engine": null,
+                            "single_user_name": null,
+                            "spark_conf": {
+                                "spark.sql.shuffle.partitions": "200"
+                            },
+                            "spark_env_vars": null,
+                            "spark_version": "15.4.x-scala2.12",
+                            "ssh_public_keys": null,
+                            "state": "fake-databricks-cluster-etl-state",
+                            "timeouts": null,
+                            "total_initial_remote_disk_size": null,
+                            "url": "fake-databricks-cluster-etl-url",
+                            "use_ml_runtime": null,
+                            "worker_node_type_flexibility": [],
+                            "workload_type": []
+                        },
+                        "sensitive_values": {
+                            "autoscale": [
+                                {}
+                            ],
+                            "aws_attributes": [],
+                            "azure_attributes": [],
+                            "cluster_log_conf": [],
+                            "cluster_mount_info": [],
+                            "custom_tags": {},
+                            "default_tags": {},
+                            "docker_image": [],
+                            "driver_node_type_flexibility": [],
+                            "gcp_attributes": [
+                                {}
+                            ],
+                            "init_scripts": [],
+                            "library": [
+                                {
+                                    "cran": [],
+                                    "maven": [],
+                                    "pypi": [
+                                        {}
+                                    ]
+                                },
+                                {
+                                    "cran": [],
+                                    "maven": [],
+                                    "pypi": [
+                                        {}
+                                    ]
+                                }
+                            ],
+                            "provider_config": [],
+                            "spark_conf": {},
+                            "worker_node_type_flexibility": [],
+                            "workload_type": []
+                        }
+                    },
+                    {
+                        "address": "databricks_grants.bronze",
+                        "mode": "managed",
+                        "type": "databricks_grants",
+                        "name": "bronze",
+                        "provider_name": "registry.terraform.io/databricks/databricks",
+                        "schema_version": 0,
+                        "values": {
+                            "catalog": null,
+                            "credential": null,
+                            "external_location": null,
+                            "foreign_connection": null,
+                            "function": null,
+                            "grant": [
+                                {
+                                    "principal": "analysts",
+                                    "privileges": [
+                                        "SELECT",
+                                        "USE_SCHEMA"
+                                    ]
+                                },
+                                {
+                                    "principal": "data-engineers",
+                                    "privileges": [
+                                        "MODIFY",
+                                        "SELECT",
+                                        "USE_SCHEMA"
+                                    ]
+                                }
+                            ],
+                            "id": "fake-databricks-grants-bronze-id",
+                            "mcp_service": null,
+                            "metastore": null,
+                            "model": null,
+                            "model_provider_service": null,
+                            "model_service": null,
+                            "pipeline": null,
+                            "provider_config": [],
+                            "recipient": null,
+                            "schema": "main.bronze",
+                            "secret": null,
+                            "share": null,
+                            "storage_credential": null,
+                            "table": null,
+                            "volume": null
+                        },
+                        "sensitive_values": {
+                            "grant": [
+                                {
+                                    "privileges": [
+                                        false,
+                                        false
+                                    ]
+                                },
+                                {
+                                    "privileges": [
+                                        false,
+                                        false,
+                                        false
+                                    ]
+                                }
+                            ],
+                            "provider_config": []
+                        }
+                    },
+                    {
+                        "address": "databricks_job.nightly",
+                        "mode": "managed",
+                        "type": "databricks_job",
+                        "name": "nightly",
+                        "provider_name": "registry.terraform.io/databricks/databricks",
+                        "schema_version": 2,
+                        "values": {
+                            "always_running": false,
+                            "budget_policy_id": null,
+                            "continuous": [],
+                            "control_run_state": false,
+                            "dbt_task": [],
+                            "deployment": [],
+                            "description": null,
+                            "duration_target": null,
+                            "edit_mode": null,
+                            "email_notifications": [
+                                {
+                                    "no_alert_for_skipped_runs": null,
+                                    "on_duration_warning_threshold_exceeded": null,
+                                    "on_failure": [
+                                        "data-team@example.com"
+                                    ],
+                                    "on_maintenance_complete": null,
+                                    "on_maintenance_start": null,
+                                    "on_start": null,
+                                    "on_streaming_backlog_exceeded": null,
+                                    "on_success": null
+                                }
+                            ],
+                            "environment": [],
+                            "environment_variables": [],
+                            "existing_cluster_id": null,
+                            "format": "fake-databricks-job-nightly-format",
+                            "git_source": [],
+                            "health": [],
+                            "id": "fake-databricks-job-nightly-id",
+                            "job_cluster": [
+                                {
+                                    "job_cluster_key": "shared",
+                                    "new_cluster": [
+                                        {
+                                            "__apply_policy_default_values_allow_list": null,
+                                            "apply_policy_default_values": null,
+                                            "autoscale": [],
+                                            "aws_attributes": [],
+                                            "azure_attributes": [],
+                                            "cluster_id": null,
+                                            "cluster_log_conf": [],
+                                            "cluster_mount_info": [],
+                                            "cluster_name": null,
+                                            "custom_tags": null,
+                                            "data_security_mode": null,
+                                            "dependency_mode": null,
+                                            "docker_image": [],
+                                            "driver_instance_pool_id": "fake-databricks-job-nightly-driver_instance_pool_id",
+                                            "driver_node_type_flexibility": [],
+                                            "driver_node_type_id": "fake-databricks-job-nightly-driver_node_type_id",
+                                            "enable_elastic_disk": false,
+                                            "enable_local_disk_encryption": false,
+                                            "gcp_attributes": [],
+                                            "idempotency_token": null,
+                                            "init_scripts": [],
+                                            "instance_pool_id": null,
+                                            "is_single_node": null,
+                                            "kind": null,
+                                            "library": [],
+                                            "node_type_id": "n2-standard-4",
+                                            "num_workers": 2,
+                                            "policy_id": null,
+                                            "provider_config": [],
+                                            "remote_disk_throughput": null,
+                                            "runtime_engine": null,
+                                            "single_user_name": null,
+                                            "spark_conf": null,
+                                            "spark_env_vars": null,
+                                            "spark_version": "15.4.x-scala2.12",
+                                            "ssh_public_keys": null,
+                                            "total_initial_remote_disk_size": null,
+                                            "use_ml_runtime": null,
+                                            "worker_node_type_flexibility": [],
+                                            "workload_type": []
+                                        }
+                                    ],
+                                    "serverless_compute": [],
+                                    "serverless_compute_id": null
+                                }
+                            ],
+                            "library": [],
+                            "max_concurrent_runs": 1,
+                            "max_retries": null,
+                            "min_retry_interval_millis": null,
+                            "name": "nightly-pipeline",
+                            "new_cluster": [],
+                            "notebook_task": [],
+                            "notification_settings": [],
+                            "parameter": [],
+                            "parent_path": null,
+                            "performance_target": null,
+                            "pipeline_task": [],
+                            "provider_config": [],
+                            "python_wheel_task": [],
+                            "queue": [],
+                            "retry_on_timeout": null,
+                            "run_as": [],
+                            "run_job_task": [],
+                            "schedule": [
+                                {
+                                    "pause_status": "UNPAUSED",
+                                    "quartz_cron_expression": "0 0 2 * * ?",
+                                    "sql_condition": [],
+                                    "timezone_id": "Europe/Brussels"
+                                }
+                            ],
+                            "spark_jar_task": [],
+                            "spark_python_task": [],
+                            "spark_submit_task": [],
+                            "tags": null,
+                            "task": [
+                                {
+                                    "ai_function_task": [],
+                                    "ai_runtime_task": [],
+                                    "alert_task": [],
+                                    "clean_rooms_notebook_task": [],
+                                    "compute": [],
+                                    "condition_task": [],
+                                    "dashboard_task": [],
+                                    "dbt_cloud_task": [],
+                                    "dbt_platform_task": [],
+                                    "dbt_task": [],
+                                    "depends_on": [],
+                                    "description": null,
+                                    "disable_auto_optimization": null,
+                                    "disabled": null,
+                                    "email_notifications": [],
+                                    "environment_key": null,
+                                    "environment_variables_key": null,
+                                    "existing_cluster_id": null,
+                                    "for_each_task": [],
+                                    "gen_ai_compute_task": [],
+                                    "health": [],
+                                    "job_cluster_key": "shared",
+                                    "library": [],
+                                    "max_retries": null,
+                                    "min_retry_interval_millis": null,
+                                    "new_cluster": [],
+                                    "notebook_task": [
+                                        {
+                                            "base_parameters": {
+                                                "source": "gs://raw"
+                                            },
+                                            "notebook_path": "/Repos/data/pipeline/ingest",
+                                            "source": null,
+                                            "warehouse_id": null
+                                        }
+                                    ],
+                                    "notification_settings": [],
+                                    "pipeline_task": [],
+                                    "power_bi_task": [],
+                                    "python_operator_task": [],
+                                    "python_wheel_task": [],
+                                    "retry_on_timeout": false,
+                                    "run_if": null,
+                                    "run_job_task": [],
+                                    "spark_jar_task": [],
+                                    "spark_python_task": [],
+                                    "spark_submit_task": [],
+                                    "sql_task": [],
+                                    "task_key": "ingest",
+                                    "timeout_seconds": null,
+                                    "webhook_notifications": []
+                                },
+                                {
+                                    "ai_function_task": [],
+                                    "ai_runtime_task": [],
+                                    "alert_task": [],
+                                    "clean_rooms_notebook_task": [],
+                                    "compute": [],
+                                    "condition_task": [],
+                                    "dashboard_task": [],
+                                    "dbt_cloud_task": [],
+                                    "dbt_platform_task": [],
+                                    "dbt_task": [],
+                                    "depends_on": [
+                                        {
+                                            "outcome": null,
+                                            "task_key": "ingest"
+                                        }
+                                    ],
+                                    "description": null,
+                                    "disable_auto_optimization": null,
+                                    "disabled": null,
+                                    "email_notifications": [],
+                                    "environment_key": null,
+                                    "environment_variables_key": null,
+                                    "existing_cluster_id": null,
+                                    "for_each_task": [],
+                                    "gen_ai_compute_task": [],
+                                    "health": [],
+                                    "job_cluster_key": "shared",
+                                    "library": [],
+                                    "max_retries": null,
+                                    "min_retry_interval_millis": null,
+                                    "new_cluster": [],
+                                    "notebook_task": [
+                                        {
+                                            "base_parameters": null,
+                                            "notebook_path": "/Repos/data/pipeline/transform",
+                                            "source": null,
+                                            "warehouse_id": null
+                                        }
+                                    ],
+                                    "notification_settings": [],
+                                    "pipeline_task": [],
+                                    "power_bi_task": [],
+                                    "python_operator_task": [],
+                                    "python_wheel_task": [],
+                                    "retry_on_timeout": false,
+                                    "run_if": null,
+                                    "run_job_task": [],
+                                    "spark_jar_task": [],
+                                    "spark_python_task": [],
+                                    "spark_submit_task": [],
+                                    "sql_task": [],
+                                    "task_key": "transform",
+                                    "timeout_seconds": null,
+                                    "webhook_notifications": []
+                                }
+                            ],
+                            "timeout_seconds": null,
+                            "timeouts": null,
+                            "trigger": [],
+                            "triggers": [],
+                            "url": "fake-databricks-job-nightly-url",
+                            "usage_policy_id": null,
+                            "webhook_notifications": []
+                        },
+                        "sensitive_values": {
+                            "continuous": [],
+                            "dbt_task": [],
+                            "deployment": [],
+                            "email_notifications": [
+                                {
+                                    "on_failure": [
+                                        false
+                                    ]
+                                }
+                            ],
+                            "environment": [],
+                            "environment_variables": [],
+                            "git_source": [],
+                            "health": [],
+                            "job_cluster": [
+                                {
+                                    "new_cluster": [
+                                        {
+                                            "autoscale": [],
+                                            "aws_attributes": [],
+                                            "azure_attributes": [],
+                                            "cluster_log_conf": [],
+                                            "cluster_mount_info": [],
+                                            "docker_image": [],
+                                            "driver_node_type_flexibility": [],
+                                            "gcp_attributes": [],
+                                            "init_scripts": [],
+                                            "library": [],
+                                            "provider_config": [],
+                                            "worker_node_type_flexibility": [],
+                                            "workload_type": []
+                                        }
+                                    ],
+                                    "serverless_compute": []
+                                }
+                            ],
+                            "library": [],
+                            "new_cluster": [],
+                            "notebook_task": [],
+                            "notification_settings": [],
+                            "parameter": [],
+                            "pipeline_task": [],
+                            "provider_config": [],
+                            "python_wheel_task": [],
+                            "queue": [],
+                            "run_as": [],
+                            "run_job_task": [],
+                            "schedule": [
+                                {
+                                    "sql_condition": []
+                                }
+                            ],
+                            "spark_jar_task": [],
+                            "spark_python_task": [],
+                            "spark_submit_task": [],
+                            "task": [
+                                {
+                                    "ai_function_task": [],
+                                    "ai_runtime_task": [],
+                                    "alert_task": [],
+                                    "clean_rooms_notebook_task": [],
+                                    "compute": [],
+                                    "condition_task": [],
+                                    "dashboard_task": [],
+                                    "dbt_cloud_task": [],
+                                    "dbt_platform_task": [],
+                                    "dbt_task": [],
+                                    "depends_on": [],
+                                    "email_notifications": [],
+                                    "for_each_task": [],
+                                    "gen_ai_compute_task": [],
+                                    "health": [],
+                                    "library": [],
+                                    "new_cluster": [],
+                                    "notebook_task": [
+                                        {
+                                            "base_parameters": {}
+                                        }
+                                    ],
+                                    "notification_settings": [],
+                                    "pipeline_task": [],
+                                    "power_bi_task": [],
+                                    "python_operator_task": [],
+                                    "python_wheel_task": [],
+                                    "run_job_task": [],
+                                    "spark_jar_task": [],
+                                    "spark_python_task": [],
+                                    "spark_submit_task": [],
+                                    "sql_task": [],
+                                    "webhook_notifications": []
+                                },
+                                {
+                                    "ai_function_task": [],
+                                    "ai_runtime_task": [],
+                                    "alert_task": [],
+                                    "clean_rooms_notebook_task": [],
+                                    "compute": [],
+                                    "condition_task": [],
+                                    "dashboard_task": [],
+                                    "dbt_cloud_task": [],
+                                    "dbt_platform_task": [],
+                                    "dbt_task": [],
+                                    "depends_on": [
+                                        {}
+                                    ],
+                                    "email_notifications": [],
+                                    "for_each_task": [],
+                                    "gen_ai_compute_task": [],
+                                    "health": [],
+                                    "library": [],
+                                    "new_cluster": [],
+                                    "notebook_task": [
+                                        {}
+                                    ],
+                                    "notification_settings": [],
+                                    "pipeline_task": [],
+                                    "power_bi_task": [],
+                                    "python_operator_task": [],
+                                    "python_wheel_task": [],
+                                    "run_job_task": [],
+                                    "spark_jar_task": [],
+                                    "spark_python_task": [],
+                                    "spark_submit_task": [],
+                                    "sql_task": [],
+                                    "webhook_notifications": []
+                                }
+                            ],
+                            "trigger": [],
+                            "triggers": [],
+                            "webhook_notifications": []
+                        }
+                    },
+                    {
+                        "address": "databricks_permissions.etl_cluster",
+                        "mode": "managed",
+                        "type": "databricks_permissions",
+                        "name": "etl_cluster",
+                        "provider_name": "registry.terraform.io/databricks/databricks",
+                        "schema_version": 0,
+                        "values": {
+                            "access_control": [
+                                {
+                                    "group_name": "analysts",
+                                    "permission_level": "CAN_ATTACH_TO",
+                                    "service_principal_name": "",
+                                    "user_name": ""
+                                },
+                                {
+                                    "group_name": "data-engineers",
+                                    "permission_level": "CAN_RESTART",
+                                    "service_principal_name": "",
+                                    "user_name": ""
+                                }
+                            ],
+                            "alert_v2_id": null,
+                            "app_name": null,
+                            "authorization": null,
+                            "cluster_id": "fake-databricks-cluster-etl-id",
+                            "cluster_policy_id": null,
+                            "dashboard_id": null,
+                            "database_instance_name": null,
+                            "database_project_name": null,
+                            "directory_id": null,
+                            "directory_path": null,
+                            "experiment_id": null,
+                            "id": "fake-databricks-permissions-etl_cluster-id",
+                            "instance_pool_id": null,
+                            "job_id": null,
+                            "knowledge_assistant_id": null,
+                            "notebook_id": null,
+                            "notebook_path": null,
+                            "object_type": "fake-databricks-permissions-etl_cluster-object_type",
+                            "pipeline_id": null,
+                            "provider_config": [],
+                            "registered_model_id": null,
+                            "repo_id": null,
+                            "repo_path": null,
+                            "serving_endpoint_id": null,
+                            "sql_alert_id": null,
+                            "sql_dashboard_id": null,
+                            "sql_endpoint_id": null,
+                            "sql_query_id": null,
+                            "supervisor_agent_id": null,
+                            "vector_search_endpoint_id": null,
+                            "workspace_file_id": null,
+                            "workspace_file_path": null
+                        },
+                        "sensitive_values": {
+                            "access_control": [
+                                {},
+                                {}
+                            ],
+                            "provider_config": []
+                        }
+                    },
+                    {
+                        "address": "databricks_schema.bronze",
+                        "mode": "managed",
+                        "type": "databricks_schema",
+                        "name": "bronze",
+                        "provider_name": "registry.terraform.io/databricks/databricks",
+                        "schema_version": 0,
+                        "values": {
+                            "catalog_name": "main",
+                            "comment": "raw ingested data",
+                            "enable_predictive_optimization": "fake-databricks-schema-bronze-enable_predictive_optimization",
+                            "force_destroy": false,
+                            "id": "fake-databricks-schema-bronze-id",
+                            "metastore_id": "fake-databricks-schema-bronze-metastore_id",
+                            "name": "bronze",
+                            "owner": "fake-databricks-schema-bronze-owner",
+                            "properties": {
+                                "owner_team": "data"
+                            },
+                            "provider_config": [],
+                            "schema_id": "fake-databricks-schema-bronze-schema_id",
+                            "storage_root": null
+                        },
+                        "sensitive_values": {
+                            "properties": {},
+                            "provider_config": []
+                        }
+                    },
+                    {
+                        "address": "databricks_secret.api_key",
+                        "mode": "managed",
+                        "type": "databricks_secret",
+                        "name": "api_key",
+                        "provider_name": "registry.terraform.io/databricks/databricks",
+                        "schema_version": 0,
+                        "values": {
+                            "config_reference": "fake-databricks-secret-api_key-config_reference",
+                            "id": "fake-databricks-secret-api_key-id",
+                            "key": "api-key",
+                            "last_updated_timestamp": 0,
+                            "provider_config": [],
+                            "scope": "app",
+                            "string_value": "fake-api-key-1",
+                            "string_value_wo": null,
+                            "string_value_wo_version": null
+                        },
+                        "sensitive_values": {
+                            "provider_config": [],
+                            "string_value": true,
+                            "string_value_wo": true
+                        }
+                    },
+                    {
+                        "address": "databricks_secret_scope.app",
+                        "mode": "managed",
+                        "type": "databricks_secret_scope",
+                        "name": "app",
+                        "provider_name": "registry.terraform.io/databricks/databricks",
+                        "schema_version": 2,
+                        "values": {
+                            "backend_type": "fake-databricks-secret-scope-app-backend_type",
+                            "id": "fake-databricks-secret-scope-app-id",
+                            "initial_manage_principal": null,
+                            "keyvault_metadata": [],
+                            "name": "app",
+                            "provider_config": []
+                        },
+                        "sensitive_values": {
+                            "keyvault_metadata": [],
+                            "provider_config": []
+                        }
+                    },
+                    {
+                        "address": "databricks_sql_endpoint.bi",
+                        "mode": "managed",
+                        "type": "databricks_sql_endpoint",
+                        "name": "bi",
+                        "provider_name": "registry.terraform.io/databricks/databricks",
+                        "schema_version": 0,
+                        "values": {
+                            "auto_stop_mins": 20,
+                            "channel": [],
+                            "cluster_size": "Small",
+                            "creator_name": "fake-databricks-sql-endpoint-bi-creator_name",
+                            "customer_version_label": "fake-databricks-sql-endpoint-bi-customer_version_label",
+                            "data_source_id": "fake-databricks-sql-endpoint-bi-data_source_id",
+                            "enable_photon": true,
+                            "enable_serverless_compute": false,
+                            "health": [],
+                            "id": "fake-databricks-sql-endpoint-bi-id",
+                            "instance_profile_arn": null,
+                            "jdbc_url": "fake-databricks-sql-endpoint-bi-jdbc_url",
+                            "max_dbu": 0,
+                            "max_num_clusters": 1,
+                            "min_num_clusters": null,
+                            "name": "bi-warehouse",
+                            "no_wait": null,
+                            "num_active_sessions": 0,
+                            "num_clusters": 0,
+                            "odbc_params": [],
+                            "provider_config": [],
+                            "spot_instance_policy": "COST_OPTIMIZED",
+                            "state": "fake-databricks-sql-endpoint-bi-state",
+                            "statement_timeout": 0,
+                            "tags": [
+                                {
+                                    "custom_tags": [
+                                        {
+                                            "key": "team",
+                                            "value": "analytics"
+                                        },
+                                        {
+                                            "key": "env",
+                                            "value": "staging"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "timeouts": null,
+                            "warehouse_type": null
+                        },
+                        "sensitive_values": {
+                            "channel": [],
+                            "health": [],
+                            "odbc_params": [],
+                            "provider_config": [],
+                            "tags": [
+                                {
+                                    "custom_tags": [
+                                        {},
+                                        {}
+                                    ]
+                                }
+                            ]
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    "configuration": {
+        "provider_config": {
+            "databricks": {
+                "name": "databricks",
+                "full_name": "registry.terraform.io/databricks/databricks",
+                "version_constraint": "~> 1.0",
+                "expressions": {
+                    "host": {
+                        "constant_value": "https://1234567890123456.7.gcp.databricks.com"
+                    },
+                    "token": {
+                        "constant_value": "dapi-offline-fake-token"
+                    }
+                }
+            }
+        },
+        "root_module": {
+            "resources": [
+                {
+                    "address": "databricks_cluster.etl",
+                    "mode": "managed",
+                    "type": "databricks_cluster",
+                    "name": "etl",
+                    "provider_config_key": "databricks",
+                    "expressions": {
+                        "autoscale": [
+                            {
+                                "max_workers": {
+                                    "references": [
+                                        "local.t"
+                                    ]
+                                },
+                                "min_workers": {
+                                    "constant_value": 2
+                                }
+                            }
+                        ],
+                        "autotermination_minutes": {
+                            "references": [
+                                "local.t"
+                            ]
+                        },
+                        "cluster_name": {
+                            "constant_value": "etl"
+                        },
+                        "custom_tags": {
+                            "references": [
+                                "local.t"
+                            ]
+                        },
+                        "gcp_attributes": [
+                            {
+                                "availability": {
+                                    "constant_value": "PREEMPTIBLE_WITH_FALLBACK_GCP"
+                                },
+                                "local_ssd_count": {
+                                    "constant_value": 1
+                                },
+                                "use_preemptible_executors": {
+                                    "constant_value": false
+                                },
+                                "zone_id": {
+                                    "constant_value": "europe-west1-b"
+                                }
+                            }
+                        ],
+                        "library": [
+                            {
+                                "pypi": [
+                                    {
+                                        "package": {
+                                            "references": [
+                                                "local.t"
+                                            ]
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "pypi": [
+                                    {
+                                        "package": {
+                                            "constant_value": "pandas==2.2.2"
+                                        }
+                                    }
+                                ]
+                            }
+                        ],
+                        "node_type_id": {
+                            "constant_value": "n2-highmem-4"
+                        },
+                        "spark_conf": {
+                            "references": [
+                                "local.t"
+                            ]
+                        },
+                        "spark_version": {
+                            "references": [
+                                "local.t"
+                            ]
+                        }
+                    },
+                    "schema_version": 4
+                },
+                {
+                    "address": "databricks_grants.bronze",
+                    "mode": "managed",
+                    "type": "databricks_grants",
+                    "name": "bronze",
+                    "provider_config_key": "databricks",
+                    "expressions": {
+                        "grant": [
+                            {
+                                "principal": {
+                                    "constant_value": "data-engineers"
+                                },
+                                "privileges": {
+                                    "references": [
+                                        "local.t"
+                                    ]
+                                }
+                            },
+                            {
+                                "principal": {
+                                    "constant_value": "analysts"
+                                },
+                                "privileges": {
+                                    "constant_value": [
+                                        "USE_SCHEMA",
+                                        "SELECT"
+                                    ]
+                                }
+                            }
+                        ],
+                        "schema": {
+                            "references": [
+                                "databricks_schema.bronze.catalog_name",
+                                "databricks_schema.bronze"
+                            ]
+                        }
+                    },
+                    "schema_version": 0
+                },
+                {
+                    "address": "databricks_job.nightly",
+                    "mode": "managed",
+                    "type": "databricks_job",
+                    "name": "nightly",
+                    "provider_config_key": "databricks",
+                    "expressions": {
+                        "email_notifications": [
+                            {
+                                "on_failure": {
+                                    "references": [
+                                        "local.t"
+                                    ]
+                                }
+                            }
+                        ],
+                        "job_cluster": [
+                            {
+                                "job_cluster_key": {
+                                    "constant_value": "shared"
+                                },
+                                "new_cluster": [
+                                    {
+                                        "node_type_id": {
+                                            "constant_value": "n2-standard-4"
+                                        },
+                                        "num_workers": {
+                                            "references": [
+                                                "local.t"
+                                            ]
+                                        },
+                                        "spark_version": {
+                                            "constant_value": "15.4.x-scala2.12"
+                                        }
+                                    }
+                                ]
+                            }
+                        ],
+                        "name": {
+                            "constant_value": "nightly-pipeline"
+                        },
+                        "schedule": [
+                            {
+                                "quartz_cron_expression": {
+                                    "references": [
+                                        "local.t"
+                                    ]
+                                },
+                                "timezone_id": {
+                                    "constant_value": "Europe/Brussels"
+                                }
+                            }
+                        ],
+                        "task": [
+                            {
+                                "job_cluster_key": {
+                                    "constant_value": "shared"
+                                },
+                                "notebook_task": [
+                                    {
+                                        "base_parameters": {
+                                            "references": [
+                                                "local.t"
+                                            ]
+                                        },
+                                        "notebook_path": {
+                                            "constant_value": "/Repos/data/pipeline/ingest"
+                                        }
+                                    }
+                                ],
+                                "task_key": {
+                                    "constant_value": "ingest"
+                                }
+                            },
+                            {
+                                "depends_on": [
+                                    {
+                                        "task_key": {
+                                            "references": [
+                                                "local.t"
+                                            ]
+                                        }
+                                    }
+                                ],
+                                "job_cluster_key": {
+                                    "constant_value": "shared"
+                                },
+                                "notebook_task": [
+                                    {
+                                        "notebook_path": {
+                                            "constant_value": "/Repos/data/pipeline/transform"
+                                        }
+                                    }
+                                ],
+                                "task_key": {
+                                    "constant_value": "transform"
+                                }
+                            }
+                        ]
+                    },
+                    "schema_version": 2
+                },
+                {
+                    "address": "databricks_permissions.etl_cluster",
+                    "mode": "managed",
+                    "type": "databricks_permissions",
+                    "name": "etl_cluster",
+                    "provider_config_key": "databricks",
+                    "expressions": {
+                        "access_control": [
+                            {
+                                "group_name": {
+                                    "constant_value": "data-engineers"
+                                },
+                                "permission_level": {
+                                    "references": [
+                                        "local.t"
+                                    ]
+                                }
+                            },
+                            {
+                                "group_name": {
+                                    "constant_value": "analysts"
+                                },
+                                "permission_level": {
+                                    "constant_value": "CAN_ATTACH_TO"
+                                }
+                            }
+                        ],
+                        "cluster_id": {
+                            "references": [
+                                "databricks_cluster.etl.id",
+                                "databricks_cluster.etl"
+                            ]
+                        }
+                    },
+                    "schema_version": 0
+                },
+                {
+                    "address": "databricks_schema.bronze",
+                    "mode": "managed",
+                    "type": "databricks_schema",
+                    "name": "bronze",
+                    "provider_config_key": "databricks",
+                    "expressions": {
+                        "catalog_name": {
+                            "references": [
+                                "local.t"
+                            ]
+                        },
+                        "comment": {
+                            "constant_value": "raw ingested data"
+                        },
+                        "name": {
+                            "constant_value": "bronze"
+                        },
+                        "properties": {
+                            "constant_value": {
+                                "owner_team": "data"
+                            }
+                        }
+                    },
+                    "schema_version": 0
+                },
+                {
+                    "address": "databricks_secret.api_key",
+                    "mode": "managed",
+                    "type": "databricks_secret",
+                    "name": "api_key",
+                    "provider_config_key": "databricks",
+                    "expressions": {
+                        "key": {
+                            "constant_value": "api-key"
+                        },
+                        "scope": {
+                            "references": [
+                                "databricks_secret_scope.app.name",
+                                "databricks_secret_scope.app"
+                            ]
+                        },
+                        "string_value": {
+                            "references": [
+                                "local.t",
+                                "var.api_key",
+                                "var.api_key"
+                            ]
+                        }
+                    },
+                    "schema_version": 0
+                },
+                {
+                    "address": "databricks_secret_scope.app",
+                    "mode": "managed",
+                    "type": "databricks_secret_scope",
+                    "name": "app",
+                    "provider_config_key": "databricks",
+                    "expressions": {
+                        "name": {
+                            "constant_value": "app"
+                        }
+                    },
+                    "schema_version": 2
+                },
+                {
+                    "address": "databricks_sql_endpoint.bi",
+                    "mode": "managed",
+                    "type": "databricks_sql_endpoint",
+                    "name": "bi",
+                    "provider_config_key": "databricks",
+                    "expressions": {
+                        "auto_stop_mins": {
+                            "constant_value": 20
+                        },
+                        "cluster_size": {
+                            "references": [
+                                "local.t"
+                            ]
+                        },
+                        "max_num_clusters": {
+                            "references": [
+                                "local.t"
+                            ]
+                        },
+                        "name": {
+                            "constant_value": "bi-warehouse"
+                        },
+                        "tags": [
+                            {
+                                "custom_tags": [
+                                    {
+                                        "key": {
+                                            "constant_value": "team"
+                                        },
+                                        "value": {
+                                            "constant_value": "analytics"
+                                        }
+                                    },
+                                    {
+                                        "key": {
+                                            "constant_value": "env"
+                                        },
+                                        "value": {
+                                            "references": [
+                                                "local.t"
+                                            ]
+                                        }
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "schema_version": 0
+                }
+            ],
+            "variables": {
+                "api_key": {
+                    "default": "fake-api-key-1",
+                    "sensitive": true
+                },
+                "stage": {
+                    "default": 1
+                }
+            }
+        }
+    },
+    "relevant_attributes": [
+        {
+            "resource": "databricks_cluster.etl",
+            "attribute": [
+                "id"
+            ]
+        },
+        {
+            "resource": "databricks_schema.bronze",
+            "attribute": [
+                "catalog_name"
+            ]
+        },
+        {
+            "resource": "databricks_secret_scope.app",
+            "attribute": [
+                "name"
+            ]
+        }
+    ],
+    "timestamp": "2026-12-05T07:31:43Z",
+    "applyable": true,
+    "complete": true,
+    "errored": false
+}

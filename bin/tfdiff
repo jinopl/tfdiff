@@ -1,0 +1,13 @@
+#!/usr/bin/env python3
+"""tfdiff launcher for running from the source tree.
+
+The shippable single file is dist/tfdiff, built by ./build.sh.
+"""
+import os
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "lib"))
+
+from cli import main  # noqa: E402
+
+sys.exit(main())
